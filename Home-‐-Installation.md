@@ -10,6 +10,6 @@ Covers all steps starting from zero! Well suited for a quick tryout on an hourly
 ## Remote Linux server install long-term
 Covers all steps starting from zero! Includes hardening the server, installing firewall, etc. Suitable for setting up a long term site.
 
-## Local installation for PC, Mac or Linux
-There are significant differences between different operating systems, so local install instructions go in broader brushstrokes than the literal step-by-step guides for the remote servers.
+## Local installation for Windows, Apple or Linux
+There are significant differences between different operating systems, so local install instructions go in broader brushstrokes than the literal step-by-step guides for the remote servers. 
 

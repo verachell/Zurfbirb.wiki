@@ -22,16 +22,14 @@ Log into webmin as root
 
 go to Webmin menu ➜ Servers ➜ Apache
 
-Click on the tab at top labeled Global Configuration
-
-Then click on Apache Module Configuration
+Click on the tab at top labeled Global Configuration. Then click on Apache Module Configuration
 
 Then add `cgi` by clicking on it (not cgid) AND also `rewrite`
 
 Then click Enable Selected Modules and then Save
 
-
-
 FYI - the other existing apache modules (which came with your default install) should be:
 
-access_compat, alias, auth_basic, authn_core, authn_file, authz_core, authz_host, authz_user, autoindex, deflate, dir, env, filter, mime, mpm_event, negotiation, reqtimeout, setenvif, status
+`access_compat, alias, auth_basic, authn_core, authn_file, authz_core, authz_host, authz_user, autoindex, deflate, dir, env, filter, mime, mpm_event, negotiation, reqtimeout, setenvif, status`
+
+### Update global Apache directives 

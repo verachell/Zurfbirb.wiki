@@ -1,7 +1,5 @@
 Welcome to the Zurfbirb wiki!
 
-Welcome to the Zurfbirb wiki!
-
 Here are installation instructions for Zurfbirb depending on your operating system. 
 
 Following the installation, there is a Quickstart Usage Tutorial for getting started with an example site. The site is a random color generator with the ability to add comments, favorite and unfavorite colors, and inform the user of the pages browsed in the order the browsed them.

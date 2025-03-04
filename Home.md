@@ -13,6 +13,6 @@ or
 
 - a quick tryout for a short time at an hourly computing provider - much faster setup, but no security features
 
-##Local installation for Windows, Apple or Linux
+## Local installation for Windows, Apple or Linux
 
 There are significant differences between different operating systems, so local install instructions go in broader brushstrokes than the literal step-by-step guides for the remote servers.

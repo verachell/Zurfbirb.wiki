@@ -135,7 +135,7 @@ When the ruby install is done, to find out what version of ruby you now have, ty
 
 as long as it’s 3.0.0 or above (which it should be unless you have an outdated version of Ubuntu or Debian), the ruby will be compatible with Zurfbirb.
 
-## Testing CGI with ruby
+### Testing CGI with ruby
 This is the same idea as the perl test, but with ruby. Make a file called `rubytest.rb` inside your web root for that site (it will be in the same area as `test.pl`).
 
 put these contents in rubytest.rb:
@@ -155,3 +155,14 @@ navigate your browser to `your.server.ip.adress/rubytest.rb`
 
 You should see a page with a heading Ruby.
 
+_Tip: if you used a ruby version manager instead of installing system-wide, you should adjust the first line to reflect the location of your version of ruby  - it may need to differ from  `#!/usr/bin/ruby`_
+
+If you installed the default system-wide ruby as mentioned in this tutorial, then you don’t need to change that line.
+
+### Troubleshooting
+
+It really should "just work" in ruby if the previous step in perl worked. Some things to check if it doesn’t work: in the line `puts "Content-type: text/html\n\n"` you need the 2 newlines between the header and the html content. Make sure you have execute perms for other for your rubytest.rb file. If you’re not sure whether your first line contains the correct location for your Ruby in `#!/usr/bin/ruby` then in the terminal do `which ruby` and the output will tell you where Ubuntu or Debian thinks Ruby is. If the output of `which ruby` differs from what you had in the first line, replace that path with the one from the `which ruby` output. Some of those are equivalent through being aliases, but it’s still worth checking this.
+
+In case you accidentally didn’t restart Apache at a previous point, do it now (sudo if non-privileged user): `sudo systemctl restart apache2`
+
+Assuming you can see the ruby html displayed in browser when navigating to `your.server.ip.adress/rubytest.rb`, move onto the next step

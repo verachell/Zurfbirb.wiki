@@ -86,7 +86,7 @@ deny from all
 
 _Tip: if after saving, you don’t see the `.htaccess` file in the directory, then (still in file manager) click on the settings gear icon at top right, then in Configuration Category drop down menu choose Advanced Options. Then set Show Hidden Files to Yes._
 
-### Test with perl script
+### Testing CGI ability with perl script
 Still in the same directory as index.html and .htaccess, create a new file called `test.pl` and put these contents in the file:
 ```
 #!/usr/bin/perl
@@ -134,3 +134,24 @@ When the ruby install is done, to find out what version of ruby you now have, ty
 `ruby -v`
 
 as long as it’s 3.0.0 or above (which it should be unless you have an outdated version of Ubuntu or Debian), the ruby will be compatible with Zurfbirb.
+
+## Testing CGI with ruby
+This is the same idea as the perl test, but with ruby. Make a file called `rubytest.rb` inside your web root for that site (it will be in the same area as `test.pl`).
+
+put these contents in rubytest.rb:
+```
+#!/usr/bin/ruby
+puts "Content-type: text/html\n\n"
+puts "<!doctype html>"
+puts "<h1>Ruby</h1>"
+puts "<p>Hello world</p>"
+```
+
+and then make it executable, similar to before, in the terminal in your webroot directory:
+
+`chmod o+x rubytest.rb`
+
+navigate your browser to `your.server.ip.adress/rubytest.rb`
+
+You should see a page with a heading Ruby.
+

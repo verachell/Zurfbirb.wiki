@@ -9,12 +9,13 @@ Once you have done that, come back here.
 You have a working apache server, but you need to add CGI ability to use Zurfbirb
 
 ## Adding CGI programming ability
-This consists of 2 steps: 
+This consists of a few steps that we will do: 
 
-1. Activating appropriate apache modules and updating apache configuration 
-2. Testing using a perl script (reason: perl is already built in to the Ubuntu and Debian system).
+- Activating appropriate Apache modules and updating Apache configuration 
+- Testing using a perl script (reason: perl is already built in to the Ubuntu and Debian system)
+- Testing using a Ruby script
 
-Once steps 1 and 2 are completed, we will install ruby and check that we can do rudimentary CGI in ruby, before installing Zurfbirb. This ensures that any hiccups are ironed out along the way.
+This allows us to check that we can do rudimentary CGI in ruby, before installing Zurfbirb. This ensures that any hiccups are ironed out along the way.
 
 ### Activate the appropriate Apache modules needed for CGI
 
@@ -32,4 +33,41 @@ FYI - the other existing apache modules (which came with your default install) s
 
 `access_compat, alias, auth_basic, authn_core, authn_file, authz_core, authz_host, authz_user, autoindex, deflate, dir, env, filter, mime, mpm_event, negotiation, reqtimeout, setenvif, status`
 
-### Update global Apache directives 
+Restart Apache - in terminal: `systemctl restart apache2`
+
+### Check global Apache directives 
+In Webmin menu -> Servers -> Apache, click on virtual server, then Edit Directives.
+
+Check that your <directory> section looks like this. If any line(s) are missing, add it in and save. If you made any changes
+```
+ Options +FollowSymLinks
+ Require all granted
+ AllowOverride All
+```
+
+If you made any changes in this section, then restart Apache - in terminal: `systemctl restart apache2`
+
+### Update local Apache directives
+In Webmin, either as the root user or the non-privileged user, using Tools -> File Manager navigate to the folder containing index.html
+
+Create a new file called `.htaccess`
+
+put this text in the file:
+```
+# DISABLE DIRECTORY INDEXES
+Options -Indexes +ExecCGI
+# Add CGI handlers
+AddHandler cgi-script .pl .rb
+# Disable ETags
+<IfModule mod_headers.c>
+	Header unset ETag
+</IfModule>
+FileETag None
+
+# Only allow get, post and head methods (not options, delete, etc etc)
+<LimitExcept GET POST HEAD>
+deny from all
+</LimitExcept>
+```
+
+_Tip: if after saving, you don’t see the .htaccess file in the directory, then (still in file manager) click on the settings gear icon at top right, then in Configuration Category drop down menu choose Advanced Options. Then set Show Hidden Files to Yes._

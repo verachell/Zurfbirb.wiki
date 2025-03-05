@@ -161,8 +161,10 @@ If you installed the default system-wide ruby as mentioned in this tutorial, the
 
 ### Troubleshooting
 
-It really should "just work" in ruby if the previous step in perl worked. Some things to check if it doesn’t work: in the line `puts "Content-type: text/html\n\n"` you need the 2 newlines between the header and the html content. Make sure you have execute perms for other for your rubytest.rb file. If you’re not sure whether your first line contains the correct location for your Ruby in `#!/usr/bin/ruby` then in the terminal do `which ruby` and the output will tell you where Ubuntu or Debian thinks Ruby is. If the output of `which ruby` differs from what you had in the first line, replace that path with the one from the `which ruby` output. Some of those are equivalent through being aliases, but it’s still worth checking this.
-
-In case you accidentally didn’t restart Apache at a previous point, do it now (sudo if non-privileged user): `sudo systemctl restart apache2`
+It really should "just work" in ruby if the previous step in perl worked. Some things to check if it doesn’t work: 
+- in the line `puts "Content-type: text/html\n\n"` you need the 2 newlines between the header and the html content
+- Make sure you have execute perms for `other` for your `rubytest.rb` file
+- If you’re not sure whether your first line of `rubytest.rb` contains the correct location for your Ruby e.g. `#!/usr/bin/ruby` then in the terminal do `which ruby` and the output will tell you where Ubuntu or Debian thinks Ruby is. If the output of `which ruby` differs from what you had in the first line, replace that first line path with the one from the `which ruby` output. Some of those are equivalent through being aliases, but it’s still worth checking this.
+- In case you accidentally didn’t restart Apache at a previous point, do it now (sudo if non-privileged user): `sudo systemctl restart apache2`
 
 Assuming you can see the ruby html displayed in browser when navigating to `your.server.ip.adress/rubytest.rb`, move onto the next step

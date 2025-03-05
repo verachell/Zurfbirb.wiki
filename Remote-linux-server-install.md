@@ -168,3 +168,28 @@ It really should "just work" in ruby if the previous step in perl worked. Some t
 - In case you accidentally didn’t restart Apache at a previous point, do it now (sudo if non-privileged user): `sudo systemctl restart apache2`
 
 Assuming you can see the ruby html displayed in browser when navigating to `your.server.ip.adress/rubytest.rb`, move onto the next step
+
+## Installing Zurfbirb
+On the GitHub repository for Zurfbirb, click on green Code button and download the zip file to your local machine anywhere (Downloads folder is fine, you can delete it later). It will be called something like Zurfbirb-main.zip or Zurfbirb-1-0-0.zip . Do not unzip it, leave it there.
+
+Now, in Webmin, make sure you are logged in as the non-privileged user. In the Webmin File Manager, navigate to the directory with the `rubytest.rb` and `test.pl` files. Click the Upload button in File manager, then select from your local machine the zipped package you got. Once it is uploaded into Webmin, click on it and choose Extract. It will ask about overwriting existing files - choose yes. 
+
+Now it's time to install the gems and dependencies you need for Zurfbirb. For the quickest, easiest install on a remote server, we will do this using the `sudo-gem` script from zurfbirb - BUT this is only suitable if you are not using a ruby version manager. Here is how to know which category you are in:
+
+- Are you a beginner setting up a remote server according to this tutorial? If yes, then use the `sudo-gem` script (this will be described in a second)
+
+- Are you using a Ruby version manager? You should already know about it if you are! This is likely to apply if you are installing on your local machine and you are already using `rvm` or `rbenv` - we will describe further along what to do to install your gems. If unsure, then on whatever machine you are installing Zurfbirb on, type `rvm -v` and then `rbenv -v`. If you get command not found for both, then you do not have a ruby version manager and you can use Zurfbirb’s `sudo-gem` script. 
+
+For those using the `sudo-gem` script go to Webmin terminal window, go to web root directory (where you installed Zurfbirb). Then go into the Zurfbirb folder as follows:
+
+`cd Zurfbirb-whatever`  (or whatever it is called - the directory, not the zip file)
+
+Type 
+
+`chmod u+x sudo-gems.sh`
+
+then type
+
+`./sudo-gems.sh`
+
+and the ruby gems and their other system dependencies you need will be installed. You may have to approve or answer yes to install questions (there may be several of these). Do not worry about if it says something is allowed to be uninstalled. On Debian, some of these steps can take awhile - the script could easily take 7 mins. It is faster on Ubuntu. It could take a long time doing “building native extensions” - it is not stuck, it just takes several minutes. Wait at least 10 mins for this!

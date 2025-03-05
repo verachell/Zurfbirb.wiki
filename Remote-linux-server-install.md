@@ -65,6 +65,7 @@ In Webmin, either as the root user or the non-privileged user, using Tools -> Fi
 Create a new file called `.htaccess`
 
 put this text in the file:
+
 ```
 # DISABLE DIRECTORY INDEXES
 Options -Indexes +ExecCGI
@@ -84,89 +85,6 @@ deny from all
 ```
 
 _Tip: if after saving, you don’t see the `.htaccess` file in the directory, then (still in file manager) click on the settings gear icon at top right, then in Configuration Category drop down menu choose Advanced Options. Then set Show Hidden Files to Yes._
-
-### Test with perl script
-You have a working apache server, but you need to add CGI ability to use ZB. This consists of 2 steps: 1. Activating appropriate apache modules and updating apache configuration 2. Testing using a perl script (reason: perl is already built in to the ubuntu system).
-
-Once steps 1 and 2 are completed, we will install ruby and check that we can do rudimentary cgi in ruby, before installing ZB
-
-Activate CGI and rewrite modules in Apache
-
-log into webmin as root
-
-go to webmin menu ➜ Servers ➜ Apache
-
-click on the tab at top labeled Global Configuration
-
-then click on Apache Module Configuration
-
-then add cgi by clicking on it (not cgid) AND also rewrite
-
-then click enable selected modules and then save
-
-
-
-FYI - the other existing apache modules (which came with your default install) should be:
-
-access_compat, alias, auth_basic, authn_core, authn_file, authz_core, authz_host, authz_user, autoindex, deflate, dir, env, filter, mime, mpm_event, negotiation, reqtimeout, setenvif, status
-
-Update global apache directives
-
-go to webmin menu ➜ Servers ➜ Apache
-
-click on virtual server, then Edit Directives.
-
-In the <directory> section, add 
-
-AllowOverride All
-
-then save. 
-
-the above command will allow you to put certain directives locally (in a .htaccess file) instead of in the apache configuration. This will become convenient later, especially as you won’t need to restart the server when you change your local directives.
-
-then restart apache webserver (hopefully for the last time!)
-
-Update local apache directives
-
-in webmin, either as the root user or the non-privileged user, using Tools ➜ File Manager navigate to the folder containing index.html
-
-
-
-Create a new file called .htaccess
-
-put this text in the file:
-
-
-
-# DISABLE DIRECTORY INDEXES
-
-Options -Indexes +ExecCGI
-
-# Add CGI handlers
-
-AddHandler cgi-script .pl .rb
-
-# Disable ETags
-
-<IfModule mod_headers.c>
-
-	Header unset ETag
-
-</IfModule>
-
-FileETag None
-
-# Only allow get, post and head methods (not options, delete, etc etc)
-
-<LimitExcept GET POST HEAD>
-
-deny from all
-
-</LimitExcept>
-
-
-
-NOTE: if after saving, you don’t see the .htaccess file in the directory, then (still in file manager) click on the settings gear icon at top right, then in Configuration Category drop down menu choose Advanced Options. Then set Show Hidden Files to Yes. 
 
 ### Test with perl script
 Still in the same directory as index.html and .htaccess, create a new file called `test.pl` and put these contents in the file:
@@ -196,8 +114,23 @@ You will see there are no execute perms on `test.pl` , which we want to add for 
 
 `chmod o+x test.pl`
 
-Now reload the page in your browser window e.g. `your.server.ip.address/test.pl`
+Now reload the page in your browser window e.g. `your.server.ip.address/test.pl` It should just work and display the text. Congratulations! You now have CGI ability for perl. Next, we want to get CGI ability for ruby, which is critical before installing Zurfbirb.
 
-It should just work and display the text. Congratulations! You now have CGI ability for perl.
+### Installing ruby
+First we need to install ruby. Ideally, you want to install the full or development version of ruby because the regular version is not always going to be fully featured enough to be compatible with whatever gems will be used on the server.
 
-Next, we want to get CGI ability for ruby, which is critical before installing Zurfbirb.
+You can use a ruby version manager if you know what you’re doing, which allows you to utilize different versions of ruby in different places on the server or control what version you’re using.
+
+However, to save time in this tutorial we won’t use the version manager. We'll install the default full version of Ruby system-wide. In the command line in the Webmin terminal, assuming you're the non-privileged user, do these commands:
+```
+sudo apt update
+sudo apt-get install ruby-full
+```
+
+remember, when it prompts you for password you need to give the new user password for Ubuntu, which is not necessarily the same one as you used when you logged into Webmin.
+
+When the ruby install is done, to find out what version of ruby you now have, type
+
+`ruby -v`
+
+as long as it’s 3.0.0 or above (which it should be unless you have an outdated version of Ubuntu or Debian), the ruby will be compatible with Zurfbirb.

@@ -21,7 +21,7 @@ This allows us to check that we can do rudimentary CGI in ruby, before installin
 
 Log into webmin as root
 
-go to Webmin menu ➜ Servers ➜ Apache
+go to Webmin menu -> Servers -> Apache
 
 Click on the tab at top labeled Global Configuration. Then click on Apache Module Configuration
 
@@ -38,7 +38,7 @@ Restart Apache - in terminal: `systemctl restart apache2`
 ### Check global Apache directives 
 In Webmin menu -> Servers -> Apache, click on virtual server, then Edit Directives.
 
-Check that your <directory> section looks like this. If any line(s) are missing, add it in and save. If you made any changes
+Check that your `<Directory>` section looks like this. If any line(s) are missing, add it in and save. 
 ```
  Options +FollowSymLinks
  Require all granted

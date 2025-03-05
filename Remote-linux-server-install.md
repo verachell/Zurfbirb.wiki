@@ -17,7 +17,7 @@ This consists of a few steps that we will do:
 
 This allows us to check that we can do rudimentary CGI in ruby, before installing Zurfbirb. This ensures that any hiccups are ironed out along the way.
 
-### Activate the appropriate Apache modules needed for CGI
+### Enable the appropriate Apache modules needed for CGI
 
 Log into webmin as root
 
@@ -33,6 +33,18 @@ FYI - the other existing apache modules (which came with your default install) s
 
 `access_compat, alias, auth_basic, authn_core, authn_file, authz_core, authz_host, authz_user, autoindex, deflate, dir, env, filter, mime, mpm_event, negotiation, reqtimeout, setenvif, status`
 
+Restart Apache - in terminal: `systemctl restart apache2`
+
+**Optional: If you are setting up a long term site** you will want some protection against too many concurrent connections - this will help protect against DOS and DDOS attacks. For a short tryout, skip this section. In the modules as above, check that you have `mpm_event` enabled. Then in Webmin menu -> Tools -> File Manager, open the file `/etc/apache2/mods-enabled/mpm_event.conf`. Change the values as follows:
+```
+StartServers            10
+MinSpareThreads         10
+MaxSpareThreads         10
+ThreadLimit             10
+ThreadsPerChild         10
+MaxRequestWorkers       80
+MaxConnectionsPerChild  0
+``` 
 Restart Apache - in terminal: `systemctl restart apache2`
 
 ### Check global Apache directives 
@@ -56,6 +68,7 @@ put this text in the file:
 ```
 # DISABLE DIRECTORY INDEXES
 Options -Indexes +ExecCGI
+
 # Add CGI handlers
 AddHandler cgi-script .pl .rb
 # Disable ETags

@@ -13,6 +13,10 @@ or
 
 - a quick tryout for a short time at an hourly computing provider - much faster setup, but no security features
 
+For remote install, go to https://github.com/verachell/Zurfbirb/wiki/Remote-linux-server-install 
+
 ## Local installation for Windows, Apple or Linux
 
 There are significant differences between different operating systems, so local install instructions go in broader brushstrokes than the literal step-by-step guides for the remote servers.
+
+For local install, go to TODO

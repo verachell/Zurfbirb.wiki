@@ -1,0 +1,34 @@
+These instructions are for installing Zurfbirb on your local system. Due to large differences between Linux, Apple and Windows, we will proceed more generally than we did for the remote install (remote instructions have every last step specified exactly). We will also be doing things in a slightly different order than for remote.
+
+## 1. Install ruby, gems and sqlite3
+If you have not already done so, ensure that on your system you have these things already installed along with any dependencies that your operating system requires for them: 
+
+- ruby language (preferably the full or dev version of ruby)
+- sqlite3 
+- these ruby gems: `sanitize`, `sqlite3`, `sequel`, `date`. On linux, these ruby gems collectively need these Linux packages installed first: build-essential, pkgconf, libsqlite3-dev
+
+To clarify, you need the sqlite3 program for your operating system, as well as the sqlite3 ruby gem - those are 2 separate things.
+
+## 2. Install Apache and ensure you can serve a static html page
+The official Apache docs give instructions for how to install on various operating systems. https://httpd.apache.org/ Install on your local machine and ensure you can see the default Apache test page when you navigate to http://localhost
+
+You may set up your server to use a port other than 80 if you wish, it won't affect Zurfbirb. 
+
+Then ensure you can serve a home page of your own in static html (e.g. a file called index.html that contains something like <h1>Hello World</h1>) 
+
+You may serve this home page from the default Apache web root directory it gives you at install, or you may host it from another directory on your machine, as long as you are now able to see your new page at http://localhost (again, custom port is OK) . 
+
+Now, whatever this directory is that contains your new static html file, will be your **web root** or **document root**. Important: **Make a note of this directory, you will need it later!** 
+
+Once you can view your new file at the home page, you can move on to the next step.
+
+### Troubleshooting
+If you are experiencing problems at this point, try these things:
+- Make sure your browser is using http (not https). Check your browser settings and ensure that https isn't being forced - if so, temporarily turn off forcing http to https.
+- Ensure that the Apache configuration file points to YOUR web root directory
+- Ensure that the Apache user (which may not be the same user as you! - on Linux that user is called www-data) has a full path of read and execute permissions all the way in the document root
+- Check the Apache error logs (see official Apache docs for error doc location on your operating system)
+
+Assuming you can see your static html file when you point your browser to localhost, you can now move on to setting up CGI programming.
+
+## 3. Configure Apache for CGI

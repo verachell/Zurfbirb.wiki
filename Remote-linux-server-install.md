@@ -180,6 +180,7 @@ Now it's time to install the gems and dependencies you need for Zurfbirb. For th
 
 - Are you using a Ruby version manager? You should already know about it if you are! This is likely to apply if you are installing on your local machine and you are already using `rvm` or `rbenv` - we will describe further along what to do to install your gems. If unsure, then on whatever machine you are installing Zurfbirb on, type `rvm -v` and then `rbenv -v`. If you get command not found for both, then you do not have a ruby version manager and you can use Zurfbirb’s `sudo-gem` script. 
 
+####  For those using the sudo-gem script... 
 For those using the `sudo-gem` script go to Webmin terminal window, go to web root directory (where you installed Zurfbirb). Then go into the Zurfbirb folder as follows:
 
 `cd Zurfbirb-whatever`  (or whatever it is called - the directory, not the zip file)
@@ -193,3 +194,53 @@ then type
 `./sudo-gems.sh`
 
 and the ruby gems and their other system dependencies you need will be installed. You may have to approve or answer yes to install questions (there may be several of these). Do not worry about if it says something is allowed to be uninstalled. On Debian, some of these steps can take awhile - the script could easily take 7 mins. It is faster on Ubuntu. It could take a long time doing “building native extensions” - it is not stuck, it just takes several minutes. Wait at least 10 mins for this!
+
+Then skip ahead to "Running the Install Script"
+
+#### For those using a ruby version manager...
+If instead you are using a ruby version manager (whether locally or on the server) you won’t want to install the gems as sudo which is how the helper script does it. Instead, you want to do (in terminal, as non-privileged user) and in your document root directory (the directory containing `test.pl` etc - NOT the zurfbirb directory inside that):
+
+```
+sudo apt-get install build-essential
+sudo apt-get install pkgconf
+sudo apt-get install sqlite3
+sudo apt-get install libsqlite3-dev
+gem install sanitize
+gem install sqlite3
+gem install sequel
+gem install date
+```
+
+What you are doing above is simply installing the 4 gems as the non-privileged user - the previous items are gem dependencies and those dependencies do need to be installed as `sudo`, which is why the code is written the way it is.
+
+### Running the install script
+
+Now, regardless of whether you did the gems globally using the sudo-gems script or locally via version manager, it's time for the final step: running the install script.
+
+Go to the Webmin terminal and navigate to the Zurfbirb directory if you are not already in it. Do `ls -al`. If the permissions on `install.sh` do NOT start with `-rwx` (i.e. if there is no x in user perms) do
+
+`chmod u+x install.sh`
+
+then do
+
+`./install.sh`
+
+And then Zurfbirb will install. Do not worry if it says device or resource busy - if you do `ls -al` afterwards and it shows nothing, it's ok. It unpacks into the directory level above, i.e. the document root you set up.
+
+Then navigate in browser window to your server IP address, or if you used a domain name, the domain name. You should see the default home page for Zurfbirb. After this, we will move on to setting up an example page. First, some troubleshooting in case you are experiencing problems:
+
+### Troubleshooting
+
+If you don't see the home page or you get an error message, do these things:
+
+- check that you have the new .htaccess file - it should now look different to the one you set up earlier. If it is the same as the old one, the install didn't work properly
+
+- check that the directory `zurfbirb_for_apache` exists in your user home directory (NOT the web root) - i.e. in `/home/newuser` AND that the `zurfbirb_for_apache` directory is either owned by the user `www-data` (or, failing that, that `www-data` has r,w,x perms). This directory should have been created by the install script.
+
+- on the browser, navigate to `your.server.ip.address/404.html`. Iif that goes ok then your basic setup is good but something is going on with your ruby situation. Double check previous steps, including installation of gems.
+
+- be sure all .rb files are executable by other, i.e. you want perms ending in x (index.rb, both files in the config folder, and all rb files in core folder) - the install script should do this for you, but if it didn’t work, do it.
+
+- check error log at /var/log/apache2/error.log This will give you clues what is going on.
+
+If none of this puts you on the right track, raise an issue on the repo.

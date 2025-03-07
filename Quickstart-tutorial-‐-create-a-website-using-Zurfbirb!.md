@@ -75,4 +75,4 @@ h1("Random color generator", :class =>"text-3xl text-violet-500")
 pg("Welcome to the random color generator!")
 close_body
 ```
-Notice that all of these lines are actually ruby methods. Some of them are already built-in to Ruby such as puts, while the rest are part of the Zurfbirb core. The html-generating functions such as open_head, link, h1, pg  have the option to put an arbitrary number of arguments with them, but any printed text has to be placed as the first argument(s) in that method call. Hash arguments refer to html attributes e.g.
+Notice that all of these lines are actually ruby methods. These ones happen to be part of the Zurfbirb core, but you are welcome to use any ruby methods in your code. You may also install additional gems and use methods from those. The html-generating functions from Zurfbirb in the code above such as open_head, link, h1, pg  have the option to put an arbitrary number of arguments with them, but any printed text has to be placed as the first argument(s) in that method call. Hash arguments refer to html attributes e.g.

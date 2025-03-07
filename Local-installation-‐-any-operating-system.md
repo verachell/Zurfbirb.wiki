@@ -14,7 +14,7 @@ The official Apache docs give instructions for how to install on various operati
 
 You may set up your server to use a port other than 80 if you wish, it won't affect Zurfbirb. 
 
-Next, **edit your Apache configuration file** to ensure you have these directives included in your <Directory> section. If any line(s) are missing, add it in and save.
+Next, **edit your Apache configuration file** to ensure you have these directives included in your `<Directory>` section. If any line(s) are missing, add it in and save. Then restart Apache.
 
 ```
  Options +FollowSymLinks
@@ -62,3 +62,21 @@ deny from all
 </LimitExcept>
 ```
 
+Now still in the same directory, create a file called `rubytest.rb` and put these contents in it. Remember to modify the first line to reflect the correct path for Ruby in your operating system.
+```
+#!/path/to/rubylang/executable
+puts "Content-type: text/html\n\n"
+puts "<!doctype html>"
+puts "<h1>Ruby</h1>"
+puts "<p>Hello world</p>"
+```
+After saving the file, ensure that `rubytest.rb` has read and execute permissions on it for whoever the Apache user is. In other words, the Apache user needs to both read and execute `rubytest.rb`
+
+Then navigate to `http://localhost/rubytest.rb` and you should see the results of the test page html. 
+
+### Troubleshooting
+If Apache itself gives an error, ensure you have a full path of correct permissions as described in this tutorial (including read and execute for `rubytest.rb` AND that the Apache directives for your directory section are as described too.
+
+If you see the raw code displayed on the page instead, you have a problem with your `.htaccess file` - go back to the previous step, double check all spelling, check that .htaccess is located in the correct directory (the same one that index.html is in) - and restart Apache.
+
+No matter what, restart Apache in case you forgot to do it previously - it doesn't hurt to restart it

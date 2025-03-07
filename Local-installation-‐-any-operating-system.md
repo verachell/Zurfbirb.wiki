@@ -111,7 +111,7 @@ save and close
 
 Now, still in the config directory, edit the file `sess-file-vars.rb` as follows:
 
-At the bottom of the file, add 3 lines describing the following locations. The relevant directory needs to exist (you made it in the section with the previous subheading), but the actual files should not exist:
+At the bottom of the file, add 3 lines describing the following locations but using your values. The relevant directory needs to exist (you made it in the section with the previous subheading), but the actual files should not exist:
 
 ```
 ...
@@ -141,9 +141,4 @@ If you don't see the home page or you get an error message, do these things:
 - check error log at /var/log/apache2/error.log This will give you clues what is going on.
 
 If none of this puts you on the right track, raise an issue on the repo.
-
-
-
-
-
 

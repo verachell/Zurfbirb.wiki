@@ -12,7 +12,7 @@ You might want to work with tailwind css. This is completely optional - you coul
 Navigate to your document root, then to `assets/styles`
 
 ### Download the latest version of tailwind from GitHub
-On a browser window, go to https://github.com/tailwindlabs/tailwindcss/releases/ (this should be for v 4.x of Tailwind). Download the latest version of tailwind depending on if you've installed Tailwind on a remote server or locally:
+On a browser window, go to https://github.com/tailwindlabs/tailwindcss/releases/ (this should be for v 4.x of Tailwind). Download the latest version of tailwind depending on if you've installed Zurfbirb on a remote server or locally:
 
 #### Remote server instructions for tailwind
 For the remote server the release you want would be `tailwindcss-linux-x64`, then right click and copy link. Then in your server terminal window, navigate to the `assets/styles` directory inside your document root and then do:
@@ -47,6 +47,11 @@ In browser window, navigate your browser to the Zurfbirb home page again (hit sh
 
 You can now use tailwind css classes in your project - just remember to reference the out.css file as the stylesheet. If you add or change classes in your website, then you will need to re-run the tailwind command to generate the updated css file. You can run the css command appended with the `--watch` option to have tailwind update your css file automatically when you make changes to your website files. For a remote server, this command is best done in the external ssh connection so that it doesn't stop every time you switch to a different menu item in Webmin.
 
+### Styles are optional
 
+For the code in this tutorial, we will be using tailwind css as installed above. That's NOT an important part of the tutorial - except for the menu which we will get to later. So you may ignore the styles (or in the case of the menu, substitute your own static stylesheet and classes instead). 
 
+However, it’s recommended to try this tutorial with tailwind first time around, just so you get accustomed to using this with styles generally.
+
+## Step 1. Create a new home page
 

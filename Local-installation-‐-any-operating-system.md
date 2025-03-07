@@ -89,18 +89,18 @@ Once you can see `http://localhost/rubytest.rb`, move on to the next step.
 Upload the Zurfirb zipped file into your document root (i.e. the same directory as you had rubytest.rb and .htaccess). Rename your .htaccess to OLD_htaccess.
 
 ### Now carry out these actions
-These actions are things which the install script handles on the remote Linux server. But for local use, you need to do these things yourself:
+These actions are things which the install script handles for you on the remote Linux server. But for local use, you need to do these things yourself:
 
 Extract the zipped file, it will contain a directory. Move its contents (i.e. files and directories) up one level so that you wind up with the new .htaccess file from Zurfbirb in your document root. The Zurfbirb subdirectory should be empty at this point since its contents have been moved up 1 level.
 
 Next ensure all files ending with .rb in the document root and its subdirectories  are readable AND executable by the Apache user. This includes `index.rb` in the document root and the .rb files in the `routed`, `config` and `core` directories.
 
-Remove the .gitignore files in the otherwise empty directories `templates` `scripts` `public_auto_urls` `html` `forms` `component_fns` `assets/styles` `assets/images`
+Remove the `.gitignore` files in the otherwise empty directories `templates` `scripts` `public_auto_urls` `html` `forms` `component_fns` `assets/styles` `assets/images`
 
 ### Set up directories for the session file and encryption keys
 Anywhere on your machine, but preferably outside of the document root, make a directory - I recommend calling it `zurfbirb_for_apache` but you can call it anything. **Ensure that this new directory is readable and executable by the Apache user** 
 
-_Note: This is slightly different to how it's done on a remote Linux server. On the Linux server install, the script will create 2 separate directories, 1 for the key and 1 for the session file, for security reasons. However, for a local tryout, it won't matter if you have these in 1 directory. If it matters to you, create 2 separate directories instead of 1 - we will show later where these go_
+_Note: This is slightly different to how it's done on a remote Linux server. On the Linux server install, the script will create 2 separate directories, 1 for the encryption key and 1 for the session file, for security reasons. However, for a local tryout, it won't matter if you have these in 1 directory. If it matters to you, create 2 separate directories instead of 1 - we will show in the next section where these go_
 
 ### Set up your configs file appropriately
 In the `config` directory, edit the file `config.rb` as follows:
@@ -119,9 +119,9 @@ $zb_sess_dirname = "/path/to/zurfbirb_for_apache"
 $zb_sess_filename = "zb-sess-file.txt"
 $zb_sess_crypt_key_file = "/path/to/zurfbirb_for_apache/zb-private.key"
 ```
-If you prefer not to have the private key in the same directory as the session file (which is only the case in this local setup, not for the remote server install), then you may change `$zb_sess_dirname` to another directory that you have created, so long as the directory is readable and executable by the Apache user. Remember a full path of permissions all the way to those directories are necessary for the Apache user.
+If you prefer not to have the private key in the same directory as the session file (which is only the case in local setup anyway, not for the remote server install), then you may change `$zb_sess_dirname` to another directory that you have created, so long as the directory is readable and executable by the Apache user. Remember a full path of permissions all the way to those directories are necessary for the Apache user.
 
-You can make the filename values anything you want - I just picked simple examples here. When installing on a remote Linux server, the install script will randomize the file names.
+You can make the filename values for the `.txt` and `.key` files anything you want - I just picked simple examples here. When installing on a remote Linux server, the install script will randomize the file names.
 
 
 

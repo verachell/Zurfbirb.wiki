@@ -249,9 +249,9 @@ If you don't see the home page or you get an error message, do these things:
 
 - check that the directory `zurfbirb_for_apache` exists in your user home directory (NOT the web root) - i.e. in `/home/newuser` AND that the `zurfbirb_for_apache` directory is either owned by the user `www-data` (or, failing that, that `www-data` has r,w,x perms). This directory should have been created by the install script.
 
-- on the browser, navigate to `your.server.ip.address/404.html`. Iif that goes ok then your basic setup is good but something is going on with your ruby situation. Double check previous steps, including installation of gems.
+- on the browser, navigate to `your.server.ip.address/404.html`. If that goes ok then your basic setup is good but something is going on with your ruby situation. Double check previous steps, including installation of gems.
 
-- be sure all .rb files are executable by other, i.e. you want perms ending in x (index.rb, both files in the config folder, and all rb files in core folder) - the install script should do this for you, but if it didn’t work, do it.
+- be sure all .rb files are executable by other, i.e. you want perms ending in x (index.rb, both files in the config folder, all rb files in the routed folder, and all rb files in core folder) - the install script should do this for you, but if it didn’t work, do it.
 
 - check error log at /var/log/apache2/error.log This will give you clues what is going on.
 

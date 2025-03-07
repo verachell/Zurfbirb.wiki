@@ -48,10 +48,26 @@ You don’t have to have any printed text at all on these, e.g.
 link(:rel => "stylesheet", :type => "text/css", :href => "/assets/styles/out.css")
 ```
 
-Zurfbirb does not try to police what you are doing when calling the html-generating methods, so you’re free to do what you want. It will let you put any attributes on any html generating function. So for example, you could technically put `:rel => "applepie"` instead of  `:rel => "stylesheet"`. It wouldn’t make sense to the browser, but **it is assumed that you know what html you are trying to generate.** Thus, **if new attributes become available in official HTML specs one day, you will be able to use them in Zurfbirb straight away.**
+Zurfbirb does not try to police what you are doing when calling the html-generating methods, so you’re free to do what you want. It will let you put any attributes on any html generating function. So for example, you could technically put `:rel => "applepie"` instead of  `:rel => "stylesheet"`. It wouldn’t make sense to the browser, but it is assumed that you know what html you are trying to generate. Thus, **if new attributes become available in official HTML specs one day, you will be able to use them in Zurfbirb straight away.**
 
 
 
-Anyway, once you have the text pasted into homegen.rb 
+Anyway, once you have the text pasted into `homegen.rb` go to config/config.rb and edit this line:
 
-go to config/config.rb and edit this line
+`$relate_root = {"/" => "routed/default_homepage.rb"}`
+
+switch out `routed/default_homepage.rb` to `routed/homegen.rb`
+
+You can add as many other key-value pairs as you like in the hash, which are basically url-filepath pairs. In this way, you can match any url to any ruby file (later we will come to additional ways you can do this). For now, we just want the one above.
+
+Then navigate to your home page. Oh no! Your stylesheet doesn’t seem to have caught up. The h1 text should be large and in purple. You could run the `./tailwindcss`... command again whenever you make style changes, but I find it more efficient to have a  separate terminal window that you can leave tailwind on the `--watch` option so it will update automatically. If you are doing it locally, open a new terminal window for this. If you are on DIgitalOcean, I recommend using your droplet console window (the very first one you had for this) - if its gone inactive, launch a new one.  If you use Clouding.io, just use the terminal window that you ssh'd into the server with. Then navigate to your styles/assets directory in the console (e.g. `cd /home/newuser/public_html/mysite/styles/assets`) and put
+
+`./tailwindcss -i in.css -o out.css --watch`
+
+Alternatively just use a different static stylesheet such as simple.css that doesn’t need updating. w3.css is another easy option that won’t need updating when you use a new class. We will continue with Tailwind for the purposes of this tutorial, but we will be using it minimally just to get the hang of how styling works in general.
+
+Anyway, now that you have regenerated the stylesheet (and hopefully put it on watch), load the page again (you may need shift-reload). You should see the title in violet.
+
+We want to build the random color generator and generate colors. We also want to add a couple of extra pages, such as About and Privacy Policy (we will introduce you to the rudimentary templating system for the latter two pages).
+
+But first, let’s do some DRYing and take out parts that we don’t want to repeatedly type every time we create a new page. In this case, it’s the head section

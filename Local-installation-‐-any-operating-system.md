@@ -75,24 +75,59 @@ After saving the file, ensure that `rubytest.rb` has read and execute permission
 Then navigate to `http://localhost/rubytest.rb` and you should see the results in html. 
 
 ### Troubleshooting
-If Apache itself gives an error, ensure you have a full path of correct permissions as described in this tutorial including read and execute for `rubytest.rb` AND that the Apache directives for your directory section are as described too.
+- If Apache itself gives an error, ensure you have a full path of correct permissions as described in this tutorial including read and execute for `rubytest.rb` AND that the Apache directives for your directory section are as described too.
 
-If you see the raw code displayed on the page instead, you have a problem with your `.htaccess file` - go back to the previous step, double check all spelling, check that .htaccess is located in the correct directory (the same one that index.html is in) - and restart Apache.
+- If you see the raw code displayed on the page instead, you have a problem with your `.htaccess file` - go back to the previous step, double check all spelling, check that .htaccess is located in the correct directory (the same one that index.html is in) - and restart Apache.
 
-No matter what, restart Apache in case you forgot to do it previously - it doesn't hurt to restart it
+- Check the Apache error logs (see official Apache docs for error doc location on your operating system)
+
+- No matter what, restart Apache in case you forgot to do it previously - it doesn't hurt to restart it
 
 Once you can see `http://localhost/rubytest.rb`, move on to the next step.
 
 ## 4. Install Zurfbirb
 Upload the Zurfirb zipped file into your document root (i.e. the same directory as you had rubytest.rb and .htaccess). Rename your .htaccess to OLD_htaccess.
 
-Extract the zipped file, it will contain a directory. Move its contents (i.e. files and directories) up one level so that you wind up with the .htaccess file from Zurfbirb in your document root. The Zurfbirb subdirectory should be empty at this point since its contents have been moved up 1 level.
+### Now carry out these actions
+These actions are things which the install script handles on the remote Linux server. But for local use, you need to do these things yourself:
+
+Extract the zipped file, it will contain a directory. Move its contents (i.e. files and directories) up one level so that you wind up with the new .htaccess file from Zurfbirb in your document root. The Zurfbirb subdirectory should be empty at this point since its contents have been moved up 1 level.
 
 Next ensure all files ending with .rb in the document root and its subdirectories  are readable AND executable by the Apache user. This includes `index.rb` in the document root and the .rb files in the `routed`, `config` and `core` directories.
+
+Remove the .gitignore files in the otherwise empty directories `templates` `scripts` `public_auto_urls` `html` `forms` `component_fns` `assets/styles` `assets/images`
 
 ### Set up directories for the session file and encryption keys
 Anywhere on your machine, but preferably outside of the document root, make a directory - I recommend calling it `zurfbirb_for_apache` but you can call it anything. **Ensure that this new directory is readable and executable by the Apache user** 
 
 _Note: This is slightly different to how it's done on a remote Linux server. On the Linux server install, the script will create 2 separate directories, 1 for the key and 1 for the session file, for security reasons. However, for a local tryout, it won't matter if you have these in 1 directory. If it matters to you, create 2 separate directories instead of 1 - we will show later where these go_
+
+### Set up your configs file appropriately
+In the `config` directory, edit the file `config.rb` as follows:
+
+- Uncomment the line saying `DOC_ROOT = "/path/to/webroot"` and change it to specify your web root (as an absolute path, as in the example)
+
+save and close
+
+Now, still in the config directory, edit the file `sess-file-vars.rb` as follows:
+
+At the bottom of the file, add 3 lines describing the following locations. The relevant directory needs to exist (you made it in the section with the previous subheading), but the actual files should not exist:
+
+```
+...
+$zb_sess_dirname = "/path/to/zurfbirb_for_apache"
+$zb_sess_filename = "zb-sess-file.txt"
+$zb_sess_crypt_key_file = "/path/to/zurfbirb_for_apache/zb-private.key"
+```
+If you prefer not to have the private key in the same directory as the session file (which is only the case in this local setup, not for the remote server install), then you may change `$zb_sess_dirname` to another directory that you have created, so long as the directory is readable and executable by the Apache user. Remember a full path of permissions all the way to those directories are necessary for the Apache user.
+
+You can make the filename values anything you want - I just picked simple examples here. When installing on a remote Linux server, the install script will randomize the file names.
+
+
+
+
+
+
+
 
 

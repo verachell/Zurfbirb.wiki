@@ -98,7 +98,7 @@ Next ensure all files ending with .rb in the document root and its subdirectorie
 Remove the `.gitignore` files in the otherwise empty directories `templates` `scripts` `public_auto_urls` `html` `forms` `component_fns` `assets/styles` `assets/images`
 
 ### Set up directories for the session file and encryption keys
-Anywhere on your machine, but preferably outside of the document root, make a directory - I recommend calling it `zurfbirb_for_apache` but you can call it anything. **Ensure that this new directory is readable and executable by the Apache user** 
+Anywhere on your machine, but preferably outside of the document root, make a directory - I recommend calling it `zurfbirb_for_apache` but you can call it anything. **Ensure that this new directory is readable, writeable, AND executable by the Apache user** 
 
 _Note: This is slightly different to how it's done on a remote Linux server. On the Linux server install, the script will create 2 separate directories, 1 for the encryption key and 1 for the session file, for security reasons. However, for a local tryout, it won't matter if you have these in 1 directory. If it matters to you, create 2 separate directories instead of 1 - we will show in the next section where these go_
 
@@ -123,8 +123,24 @@ If you prefer not to have the private key in the same directory as the session f
 
 You can make the filename values for the `.txt` and `.key` files anything you want - I just picked simple examples here. When installing on a remote Linux server, the install script will randomize the file names.
 
+### Done - now check localhost
+You are done now, and if you point your browser to `http://localhost` you should be able to see the default Zurfbirb home page. 
 
+#### Troubleshooting
 
+If you don't see the home page or you get an error message, do these things:
+
+- check that you have the new .htaccess file - it should now look different to the one you set up earlier. If it is the same as the old one, something went wrong when you moved the contents of the Zurfbirb directory up one level in the install
+
+- check that the directory you created e.g. `zurfbirb_for_apache` exists where you think it is (NOT the web root) - AND that it the Apache user has r,w,x perms). Ensure the actual directory matches the spelling you gave in `config/sess-file-vars.rb`
+
+- on the browser, navigate to localhost/404.html. If that goes ok then your basic setup is good but something is going on with your ruby situation. Double check previous steps, including installation of gems.
+
+- be sure all .rb files are executable by the Apache user (index.rb, both files in the config folder, files in the routed folder, all files in core folder) 
+
+- check error log at /var/log/apache2/error.log This will give you clues what is going on.
+
+If none of this puts you on the right track, raise an issue on the repo.
 
 
 

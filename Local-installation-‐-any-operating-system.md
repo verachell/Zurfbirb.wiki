@@ -9,12 +9,20 @@ If you have not already done so, ensure that on your system you have these thing
 
 To clarify, you need the sqlite3 program for your operating system, as well as the sqlite3 ruby gem - those are 2 separate things.
 
-## 2. Install Apache and ensure you can serve a static html page
+## 2. Install Apache, update directives, and ensure you can serve a static html page
 The official Apache docs give instructions for how to install on various operating systems: https://httpd.apache.org/ Install on your local machine and ensure you can see the default Apache test page when you navigate to `http://localhost` - this should be straightforward.
 
 You may set up your server to use a port other than 80 if you wish, it won't affect Zurfbirb. 
 
-Then ensure you can serve a home page of your own in static html (e.g. a file called index.html that contains something like <h1>Hello World</h1>) 
+Next, **edit your Apache configuration file** to ensure you have these directives included in your <Directory> section. If any line(s) are missing, add it in and save.
+
+```
+ Options +FollowSymLinks
+ Require all granted
+ AllowOverride All
+```
+
+Then ensure you can serve a home page of your own in static html (e.g. a file called index.html that contains something like `<h1>Hello World</h1>`) 
 
 You may serve this home page from the default Apache web root directory it gives you at install, or you may host it from another directory on your machine, as long as you are now able to see your new page at http://localhost (again, a custom port number is OK). 
 
@@ -34,3 +42,23 @@ Assuming you can see your static html file when you point your browser to localh
 
 ## 3. Configure Apache for CGI
 Enable these modules in Apache: `cgi` (not cgid) and `rewrite`. Remember to restart Apache after that.
+
+Now, in your document root (the doc root is the one mentioned in step 2), create a file called `.htaccess`. In that file, put this text:
+```
+# DISABLE DIRECTORY INDEXES
+Options -Indexes +ExecCGI
+
+# Add CGI handlers
+AddHandler cgi-script .rb
+# Disable ETags
+<IfModule mod_headers.c>
+	Header unset ETag
+</IfModule>
+FileETag None
+
+# Only allow get, post and head methods (not options, delete, etc etc)
+<LimitExcept GET POST HEAD>
+deny from all
+</LimitExcept>
+```
+

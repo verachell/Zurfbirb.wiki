@@ -41,4 +41,19 @@ h1("Random color generator", :class =>"text-3xl text-violet-500")
 pg("Welcome to the random color generator!")
 close_body
 ```
-Notice that all of these lines are actually ruby methods. These ones happen to be part of the Zurfbirb core, but you are welcome to use any ruby methods in your code. You may also install additional gems and use methods from those. The html-generating functions from Zurfbirb in the code above such as open_head, link, h1, pg  have the option to put an arbitrary number of arguments with them, but any printed text has to be placed as the first argument(s) in that method call. Hash arguments refer to html attributes e.g.
+Notice that all of these lines are actually ruby methods. These ones happen to be part of the Zurfbirb core, but you are welcome to use any ruby methods in your code. You may also install additional gems and use methods from those. The html-generating functions from Zurfbirb in the code above such as `open_head`, `link`, `h1`, `pg`  have the option to put an arbitrary number of arguments with them, but any printed text has to be placed as the first argument(s) in that method call. Hash arguments refer to html attributes e.g.
+```
+h1("Random color generator", :class =>"text-3xl text-violet-500")
+```
+You don’t have to have any printed text at all on these, e.g.
+```
+link(:rel => "stylesheet", :type => "text/css", :href => "/assets/styles/out.css")
+```
+
+Zurfbirb does not try to police what you are doing when calling the html-generating methods, so you’re free to do what you want. It will let you put any attributes on any html generating function. So for example, you could technically put `:rel => "applepie"` instead of  `:rel => "stylesheet"`. It wouldn’t make sense to the browser, but **it is assumed that you know what html you are trying to generate.** Thus, **if new attributes become available in official HTML specs one day, you will be able to use them in Zurfbirb straight away.**
+
+
+
+Anyway, once you have the text pasted into homegen.rb 
+
+go to config/config.rb and edit this line

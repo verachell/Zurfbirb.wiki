@@ -4,10 +4,10 @@ It will be a random color generator with the ability to add comments, favorite a
 
 **Requirements**
 
-First of all, it is assumed you have installed Zurfbirb either remotely (recommended - easiest) or locally, AND that you can see the default Zurfbirb home page. If you have not installed it yet, go here https://github.com/verachell/Zurfbirb/wiki to do it and come back here after.
+First of all, it is assumed you have installed Zurfbirb either remotely (recommended - easiest) or locally, AND that you can see the default Zurfbirb home page. If this is not the case, go here https://github.com/verachell/Zurfbirb/wiki to do it and come back here after.
 
 ## Step 0 (optional) Adding tailwind CSS v 4 without node.js
- It is recommended you do this step first time around if you think you may want to use tailwind in the future. However, this tutorial works OK without Tailwind - the layout just is not so nice. Follow the instructions for installing tailwind with Zurfbirb at https://github.com/verachell/Zurfbirb/wiki/Using-Tailwind-v-4.x-with-Zurfbirb/_edit and come back here after.
+ It is recommended you do this step first time around if you think you may want to use tailwind in the future. However, this tutorial works OK without Tailwind - the layout just is not so nice. If you wish to do this part, follow the instructions for installing tailwind with Zurfbirb at https://github.com/verachell/Zurfbirb/wiki/Using-Tailwind-v-4.x-with-Zurfbirb/_edit and come back here after.
 
 Now that you have installed tailwind, open a browser window and navigate to the Zurfbirb home page again (hit shift-reload if nothing changes). The main page is designed such that if you have tailwind installed as above with a css file `out.css` in `assets/styles`, the default home page will show with one line of text highlighted in yellow background. _Tip: If you don't want to use tailwind, simply use a different CSS file in assets/styles and reference it as the stylesheet._
 
@@ -16,8 +16,6 @@ You can now use tailwind css classes in your project - just remember to referenc
 ### Styles are optional
 
 For the code in this tutorial, we will be using tailwind css as installed above. That's NOT an important part of the tutorial - except for the menu which we will get to later. So you may ignore the styles (or in the case of the menu, substitute your own static stylesheet and classes instead). 
-
-However, it’s recommended to try this tutorial with tailwind first time around, just so you get accustomed to using this with styles generally.
 
 ## Step 1. Create a new home page
 

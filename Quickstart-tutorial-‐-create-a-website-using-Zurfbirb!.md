@@ -265,7 +265,7 @@ Similarly, create a `privacy-policy.html` file because that was what we said in 
 ```
 Through this templating system, we have now created 2 new pages. What are the URLs of these pages? Look in the section we uncommented in `config.rb`. The value of the `:url` key tells us which urls they are - which is `/about-us` and `/privacy-policy`.
 
-Therefore, you want to navigate to yourhomepage/about-us and /privacy-policy. I assume you know what I mean by yourhomepage - on a remote server that would be http://your.droplet.ip.address and on a local install that would be http://localhost.
+Therefore, you want to navigate to `yourhomepage/about-us` and `/privacy-policy`. I assume you know what I mean by `yourhomepage` - on a remote server that would be `http://your.server.ip.address` and on a local install that would be `http://localhost`.
 
 This should "just work" and both pages should be visible at their respective URLs.
 
@@ -279,7 +279,7 @@ While you could certainly create it as a partial like we did for the top method,
 
 In this situation, simply put your html menu into a file in the html directory. We will use the `in_file` method to access it. Let's work with this example menu, so make a file in the html directory and we can call it `menu.html`. Here we are using Tailwind classes, but you can feel free to use whatever you like - however, for those not using tailwind, you will miss out on seeing one thing - the background color change. It does not matter too much if you miss seeing it, but if you are not using tailwind and still want to see the background change then instead of these classes you can use something like `style="background-color:cyan"` in your html and then make subsequent changes accordingly when you get to that point later in this step. Again, if that seems to complicated for you just continue as written without tailwind, it will only affect 1 small thing on the menu that is OK to disregard.
 
-menu.html:
+html/menu.html:
 ```html
 <nav>
 <div class="bg-gray-600 grid grid-cols-3 gap-2 pt-1 pb-1"> 
@@ -308,3 +308,47 @@ close_body
 end
 ```
 We also need to call `menu` for the homepage, so in `routed/homegen.rb`, add it in after the `body` tag:
+```ruby
+top("Random color generator")
+open_body
+menu
+h1("Random color generator", :class =>"text-3xl text-violet-500")
+...
+```
+Now navigate to your site (you may need to shift-reload). It will have a menu that you can use to go between the pages. Hmmm. It would improve UX if the menu made it clear which page we are on. Right now, all 3 menu buttons are the same color. But we want to make the current page be a different color. How do we do that? Here I will introduce Zurfbirb's path variable and also a text substitution method.
+
+The moment a page is requested, its URL is handed down to you, which you get "for free" in these variables:
+
+- `@req_path` - the original requested path, which may contain query parameters
+- `@plain_path` - requested path with query parameters stripped out
+
+If you want to see where those variables come from, take a look at `index.rb`. Note: `.htaccess` and `index.rb` provide most of the logic of where to route requested URLs. The first port of call is `.htaccess` and then if the request appears valid, it will pass it along to `index.rb` which will then route the request to the appropriate thing you have written in Ruby. 
+
+Getting back to our menu UX, we want `@plain_path` since we don’t care about parameters, we just need to know the main url we are on.
+
+What we are trying to do is to change the color class of the menu button if we are on its URL.
+
+So in the menu method, we can query @plain_path. We will also create variables for the colors we want to use.
+
+
+
+In component_fns/partials.rb, go to the menu method. Insert these lines that show the color logic at the top of the menu function
+```ruby
+def menu
+onpagecolor = "bg-violet-200"
+homecolor = "bg-cyan-200"
+aboutcolor = "bg-cyan-200"
+privacycolor = "bg-cyan-200"
+if @plain_path == "/"
+homecolor = onpagecolor
+elsif @plain_path == "/about-us"
+aboutcolor = onpagecolor
+elsif @plain_path == "/privacy-policy"
+privacycolor = onpagecolor
+else
+# do nothing
+end
+
+puts in_file("menu.html")
+end
+```

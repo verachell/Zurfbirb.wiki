@@ -249,7 +249,7 @@ close_body
 end
 ```
 
-Then still in the `templates` directory (you could use the `html `directory or another directory but we will use `templates`), create a new file `about-us.html` because in `config.rb we said that the content for the `/about-us` URL was in a file called `about-us.html`. The `about-us.html` and `/about-us` nomenclature do NOT have to match. They happen to do so in this example but they do not have to. You get to decide these values in `config.rb`, which you can see if you inspect the templating area there. There is purposely very little convention in Zurfbirb.
+Then still in the `templates` directory (you could use the `html `directory or another directory but we will use `templates`), create a new file `about-us.html` because in `config.rb` we said that the content for the `/about-us` URL was in a file called `about-us.html`. The `about-us.html` and `/about-us` nomenclature do NOT have to match. They happen to do so in this example but they do not have to. You get to decide these values in `config.rb`, which you can see if you inspect the templating area there. There is purposely very little convention in Zurfbirb.
 
 You are encouraged to add your own extra field(s) to modify this particular stet of templates.
 

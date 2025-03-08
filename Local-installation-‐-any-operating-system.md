@@ -79,7 +79,7 @@ Then navigate to `http://localhost/rubytest.rb` and you should see the results i
 
 - If you see the raw code displayed on the page instead, you have a problem with your `.htaccess file` - go back to the previous step, double check all spelling, check that .htaccess is located in the correct directory (the same one that index.html is in) - and restart Apache.
 
-- Check the Apache error logs (see official Apache docs for error doc location on your operating system)
+- Check the Apache error logs (see official Apache docs for error log location on your operating system)
 
 - No matter what, restart Apache in case you forgot to do it previously - it doesn't hurt to restart it
 
@@ -111,7 +111,7 @@ save and close
 
 Now, still in the config directory, edit the file `sess-file-vars.rb` as follows:
 
-At the bottom of the file, add 3 lines describing the following locations but using your values. The relevant directory needs to exist (you made it in the section with the previous subheading), but the actual files should not exist:
+At the bottom of the file, add 3 lines describing the following locations but using your values. The relevant directory needs to exist (you made it in the section with the previous subheading), but **the actual files should not exist**:
 
 ```
 ...

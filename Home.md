@@ -3,7 +3,7 @@ Welcome to the Zurfbirb wiki!
 Here are installation instructions for Zurfbirb depending on your operating system.
 
 Following the installation, there is a Quickstart Usage Tutorial for getting started with an example site. The site is a random color generator with the ability to add comments, favorite and unfavorite colors, and inform the user of the pages browsed in the order the browsed them.
-## Remote Linux server install - no domain name needed, can add it if desired
+## Remote Linux server install - no domain name needed, can have it if desired
 
 Covers all steps starting from zero! No domain name is required but instructions are included if you want to use one. This modular tutorial gives you options along the way for whether you want to set your Apache server with:
 

@@ -81,6 +81,8 @@ Then navigate to `http://localhost/rubytest.rb` and you should see the results i
 
 - Check the Apache error logs (see official Apache docs for error log location on your operating system)
 
+- make sure the first line reflects the Ruby language location on your computer. On a Linux operating system, to find this with certainty, in a terminal window type `which ruby`. The output of that (e.g. `/usr/bin/ruby`) needs to go on the first line right after the `#!`, no spaces
+
 - No matter what, restart Apache in case you forgot to do it previously - it doesn't hurt to restart it
 
 Once you can see `http://localhost/rubytest.rb`, move on to the next step.

@@ -11,8 +11,6 @@ First of all, it is assumed you have installed Zurfbirb either remotely (recomme
 
 Now that you have installed tailwind, open a browser window and navigate to your home page again (hit shift-reload if nothing changes). The main page is designed such that if you have tailwind installed as above with a css file `out.css` in `assets/styles`, the default home page will show with one line of text highlighted in yellow background. _Tip: If you don't want to use tailwind, simply use a different CSS file in assets/styles and reference it as the stylesheet._
 
-You can now use tailwind css classes in your project - just remember to reference the out.css file as the stylesheet. If you add or change classes in your website, then you will need to re-run the tailwind command to generate the updated css file. You can run the css command appended with the `--watch` option to have tailwind update your css file automatically when you make changes to your website files. For a remote server, this command is best done in the external ssh connection so that it doesn't stop every time you switch to a different menu item in Webmin.
-
 ### Styles are optional
 
 For the code in this tutorial, we will be using tailwind css as installed above. That's NOT an important part of the tutorial - except for the menu which we will get to later. So you may ignore the styles (or in the case of the menu, substitute your own static stylesheet and classes instead). 
@@ -28,7 +26,7 @@ We want the homepage to be our random color generator.
 The best way to do this is to create a new file in the `routed` directory. Let's call it `homegen.rb`
 
 Put these contents in the file:
-```
+```ruby
 doctype_html
 open_head
 title("Random color generator")
@@ -70,4 +68,38 @@ Anyway, now that you have regenerated the stylesheet (and hopefully put it on wa
 
 We want to build the random color generator and generate colors. We also want to add a couple of extra pages, such as About and Privacy Policy (we will introduce you to the rudimentary templating system for the latter two pages).
 
-But first, let’s do some DRYing and take out parts that we don’t want to repeatedly type every time we create a new page. In this case, it’s the head section
+But first, let’s do some DRYing and take out parts that we don’t want to repeatedly type every time we create a new page. In this case, it’s the head section.
+
+## Step 2. Using partials for sections that will be re-used
+Cut out of `homegen.rb` these lines:
+```ruby
+doctype_html
+open_head
+title("Random color generator")
+link(:rel => "stylesheet", :type => "text/css", :href => "/assets/styles/out.css")
+close_head
+```
+Create a new file in the `component_fns` directory. You can name the new file anything you like, but I find it easiest to name the file `partials.rb`.
+
+In that file, create a function called `top`. You can name it anything you want, in this example we will call it top. Then paste the lines you cut from the other file, then type end.
+
+So it should look like this:
+```ruby
+def top
+doctype_html
+open_head
+title("Random color generator")
+link(:rel => "stylesheet", :type => "text/css", :href => "/assets/styles/out.css")
+close_head
+end
+```
+Now in `routed/homegen.rb`, in the place where you cut the lines, simply call `top`. So homegen.rb should look like this:
+```ruby
+top
+open_body
+h1("Random color generator", :class =>"text-3xl text-violet-500")
+pg("Welcome to the random color generator!")
+close_body
+```
+
+Re-load the page - it should still work. 

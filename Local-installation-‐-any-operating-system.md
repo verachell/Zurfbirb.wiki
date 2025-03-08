@@ -119,7 +119,7 @@ $zb_sess_dirname = "/path/to/zurfbirb_for_apache"
 $zb_sess_filename = "zb-sess-file.txt"
 $zb_sess_crypt_key_file = "/path/to/zurfbirb_for_apache/zb-private.key"
 ```
-If you prefer not to have the private key in the same directory as the session file (which is only the case in local setup anyway, not for the remote server install), then you may change `$zb_sess_dirname` to another directory that you have created, so long as the directory is readable and executable by the Apache user. Remember a full path of permissions all the way to those directories are necessary for the Apache user.
+If you prefer not to have the private key in the same directory as the session file (which is only the case in local setup anyway, not for the remote server install), then you may change `$zb_sess_dirname` to another directory that you have created, so long as the directory is readable, writeable and executable by the Apache user. Remember a full path of permissions all the way to those directories are necessary for the Apache user.
 
 You can make the filename values for the `.txt` and `.key` files anything you want - I just picked simple examples here. When installing on a remote Linux server, the install script will randomize the file names.
 

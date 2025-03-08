@@ -3,9 +3,9 @@ Welcome to the Zurfbirb wiki!
 Here are installation instructions for Zurfbirb depending on your operating system.
 
 Following the installation, there is a Quickstart Usage Tutorial for getting started with an example site. The site is a random color generator with the ability to add comments, favorite and unfavorite colors, and inform the user of the pages browsed in the order the browsed them.
-## Remote Linux server install - no domain name needed
+## Remote Linux server install - no domain name needed, can add it if desired
 
-Covers all steps starting from zero! This modular tutorial gives you options along the way for whether you want to set your Apache server with:
+Covers all steps starting from zero! No domain name is required but instructions are included if you want to use one. This modular tutorial gives you options along the way for whether you want to set your Apache server with:
 
 - all the security features you'd typically want for a long term site (e.g. firewall, ssh keys, etc)
 
@@ -19,4 +19,4 @@ For remote install, go to https://github.com/verachell/Zurfbirb/wiki/Remote-linu
 
 There are significant differences between different operating systems, so local install instructions go in broader brushstrokes than the literal step-by-step guides for the remote servers.
 
-For local install, go to TODO
+For local install, go to https://github.com/verachell/Zurfbirb/wiki/Local-installation-%E2%80%90-any-operating-system 

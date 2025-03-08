@@ -203,3 +203,36 @@ We will come back again a bit later in this tutorial to the generator page and c
 Subsequently, we will add the ability for users to favorite the colors they like best and display them later using cookies (this part without the database). 
 
 Finally, we will display the user’s navigation history to illustrate the use of the built-in session handler.
+
+### Define the template pages you want to use
+
+But first, we will take a look at the optional templating system to quickly build pages. The templating system is quite basic, but it’s helpful for when you have several different pages (e.g. About and Privacy Policy) that have similar fields and layout to each other but different content. You can define as many different templates as you wish (for example you might have photo gallery pages which have their own template). You can have as many different pages per template as you wish. You may also have as many fields per template as you wish - the only limit is readability.
+
+All of that said, things will quickly get unwieldy and harder to keep track of the more pages and fields you have per template (regardless of number of templates). Zurfbirb is not designed as a replacement for a full web framework or a CMS, so if you have heavier templating needs consider one of those. Also, zurfbirb has no built in admin dashboard nor does it have any built in authentication system. So if you need to update pages in your template system, this is done by editing files in Webmin if on a remote server, or in your usual text editor for a local install.
+
+Zurfbirb's template system is designed to place the logic of pages with similar layouts together in a DRY manner.
+
+Let’s start with an About page and a Privacy policy page.
+
+The templating system is described in `config/config.rb` so take a look at the commented-out lines there to learn a bit about how it works.
+
+One of these examples is the article template, which we will uncomment and use. Uncomment the lines starting:
+
+`ps1 = {:url => "/about-us",`...
+
+
+`ps2 = {:url => "/privacy-policy",`...
+
+`article = {:template_fn => :article_page,`...
+
+and also uncomment
+
+`$template_map = [article]`
+
+You’re able to customize the fields on these as you wish in the `:locals` hash with any names and fields you want. For example, you could add `:updated` for the date that page was last updated, or any other fields you want - names and values and how you use them are completely up to you. Here for the sake of simplicity we will stick to just the 2 fields of `title` and `body_html`.
+
+Note: in the locals hash, for readability purposes you are welcome to put the content of large fields elsewhere so you don't have a really long line of code in `config.rb`. So for example,  `:body_html => in_file("about-us.html")` means that the `:body_html` value is equivalent to the text contained in the file `about-us.html`. Zurfbirb will look for `about-us.html` in the following directories: `component_fns`, `templates`, `forms`, `scripts`, `html`, and `assets/styles`. When we create this `about-us.html` file ourselves, which we will do shortly, we will put it in the templates folder to keep it with related files.
+
+Note: the `in_file` method is available to you in Zurfbirb anywhere at any time. It is not restricted just to the templating system. `in_file` returns the contents of the file - but does not print it, since Zurfbirb doesn't presume that is what you want to do with it. You may wish to modify or process it first, for example. Thus, if using the in_file method, you should either a) assign the returned item to a variable e.g. `mystring = in_file("sometext.txt")`, b) use it as an argument in a method e.g. `:body_html => in_file("about-us.html")` or c) if you do want to display it right away without further processing, use puts, e.g. `puts in_file("text.txt")`
+
+### Setting up the templates

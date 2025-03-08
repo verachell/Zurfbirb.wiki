@@ -139,6 +139,67 @@ top("Random color generator")
 ```
 Now reload the page - it should work and the title should appear at the top tab.
 
-NOTE: (optional) you may wish to consider in the method definition for top, to include a default pagetitle in case you forget to specify one. 
+NOTE: (optional) you may wish to consider in the method definition for `top`, to include a default pagetitle in case you forget to specify one. 
 
 ## 3. Building the logic for the home page color generator
+Go to `component_fns` and create a new file, you can call it anything, I will call it `colors.rb`. You don't have to do it this way, you could equally well add the method in the `partials.rb` file under the `top` method, but this way keeps it better organized. How you do it is up to you and has no effect on the output. Zurfbirb isn't the thought police!
+
+In the `colors.rb` file, put this method in which generates an array with strings of random hex colors:
+```ruby
+def gen_color_array(how_many)
+	result = [Array.new](http://array.new/)
+	nums = *("0".."9")
+	letts = *("A".."F")
+	hexdig = nums + letts
+	unless how_many <= 0
+		how_many.times {
+			str = "#"
+			6.times {str << hexdig.sample}
+			result << str
+		}
+	end
+	result
+end
+```
+
+
+Then in `homegen.rb` call the method and have it print the results:
+```ruby
+top("Random color generator")
+open_body
+h1("Random color generator", :class =>"text-3xl text-violet-500")
+pg("Welcome to the random color generator!")
+col_arr = gen_color_array(8)
+col_arr.each{ |acolor|
+open_div(:style => "background-color:#{acolor}")
+pg(span_v(acolor, :style => "background-color:white"), :style => "text-align:center")
+close_div
+}
+close_body
+```
+
+
+Then navigate your browser to the home page, and you will see your random color generator in action. It's not super pretty but it does generate colors. 
+
+One thing I have introduced here is the ability of Zurfbirb to have nested html elements. This occurs in the line: 
+
+`pg(span_v(acolor, :style => "background-color:white"), :style => "text-align:center")`
+
+which, for an example translates to the html:
+
+`<p style="text-align:center"><span style="background-color:white">#F3932E</span></p>`
+
+(The actual background color style attribute is handled in the div line above it)
+
+How does nesting work? If you want element(s) inside of another element (e.g. a span inside a pg), the inner element(s) ruby method names need to be suffixed with `_v`. Therefore, pg for paragraph is handled normally, which means it will be printed (actually via the puts command). But the span needs to be suffixed with `_v` i.e. `span_v` to indicate we want its value only. The value-only version of span is then passed into the pg method, this way the span part isn't printed twice. You can see from the method calls and arguments that the argument background-color white belongs to `span_v` while text-align center belongs to the `pg` method. NOTE: `_v` versions of commonly used, but not all, html generating methods have been defined in the Zurfbirb core. If any `_v` methods you wish to use are missing, either follow the pattern in the Zurfbirb core to add your own ones in your copy of the core, or raise an issue on the repo and I will be more than happy to add those ones in.
+
+Elements which most commonly have other html elements nested within them anyway (e.g. `div`, `head`, `body`, `footer`, `ol`, `ul`), have instead been provided with open and close methods for clarity and ease of use, e.g. `open_div`, `close_div`, `open_head`, `close_head`. So you shouldn’t need to use `_v` to nest into a div, head, body, footer, etc.
+
+A commonsense approach has been taken in defining the html methods in Zurfbirb, where you shouldn't need to use `_v` often. You should mainly only need to use `_v` on `em`, `strong`, `span` and text such as that which are typically nested within other text.
+
+## 4. Using the templating system to quickly build other pages
+We will come back again a bit later in this tutorial to the generator page and connect to a database to add the ability for users to write comments. This will also illustrate use of forms and Zurfbirb's csrf protection in form submission. 
+
+Subsequently, we will add the ability for users to favorite the colors they like best and display them later using cookies (this part without the database). 
+
+Finally, we will display the user’s navigation history to illustrate the use of the built-in session handler.

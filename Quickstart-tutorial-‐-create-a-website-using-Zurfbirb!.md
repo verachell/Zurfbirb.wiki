@@ -208,7 +208,7 @@ Finally, we will display the user’s navigation history to illustrate the use o
 
 But first, we will take a look at the optional templating system to quickly build pages. The templating system is quite basic, but it’s helpful for when you have several different pages (e.g. About and Privacy Policy) that have similar fields and layout to each other but different content. You can define as many different templates as you wish (for example you might have photo gallery pages which have their own template). You can have as many different pages per template as you wish. You may also have as many fields per template as you wish - the only limit is readability.
 
-All of that said, things will quickly get unwieldy and harder to keep track of the more pages and fields you have per template (regardless of number of templates). Zurfbirb is not designed as a replacement for a full web framework or a CMS, so if you have heavier templating needs consider one of those. Also, zurfbirb has no built in admin dashboard nor does it have any built in authentication system. So if you need to update pages in your template system, this is done by editing files in Webmin if on a remote server, or in your usual text editor for a local install.
+All of that said, things will quickly get unwieldy and harder to keep track of the more pages and fields you have per template (regardless of number of templates). Zurfbirb is not designed as a replacement for a full web framework or a CMS, so if you have heavier templating needs consider one of those. Also, Zurfbirb has no built in admin dashboard nor does it have any built in authentication system. So if you need to update pages in your template system, this is done by editing files in Webmin if on a remote server, or in your usual text editor for a local install.
 
 Zurfbirb's template system is designed to place the logic of pages with similar layouts together in a DRY manner.
 
@@ -229,10 +229,82 @@ and also uncomment
 
 `$template_map = [article]`
 
-You’re able to customize the fields on these as you wish in the `:locals` hash with any names and fields you want. For example, you could add `:updated` for the date that page was last updated, or any other fields you want - names and values and how you use them are completely up to you. Here for the sake of simplicity we will stick to just the 2 fields of `title` and `body_html`.
+You’re able to customize the fields on these as you wish in the `:locals` hash with any names and fields you want. For example, you could add `:updated` for the date that page was last updated, or any other fields you want - names and values and how you use them are completely up to you. Here for the sake of simplicity we will stick to just the 2 fields of `:title` and `:body_html`.
 
 Note: in the locals hash, for readability purposes you are welcome to put the content of large fields elsewhere so you don't have a really long line of code in `config.rb`. So for example,  `:body_html => in_file("about-us.html")` means that the `:body_html` value is equivalent to the text contained in the file `about-us.html`. Zurfbirb will look for `about-us.html` in the following directories: `component_fns`, `templates`, `forms`, `scripts`, `html`, and `assets/styles`. When we create this `about-us.html` file ourselves, which we will do shortly, we will put it in the templates folder to keep it with related files.
 
 Note: the `in_file` method is available to you in Zurfbirb anywhere at any time. It is not restricted just to the templating system. `in_file` returns the contents of the file - but does not print it, since Zurfbirb doesn't presume that is what you want to do with it. You may wish to modify or process it first, for example. Thus, if using the in_file method, you should either a) assign the returned item to a variable e.g. `mystring = in_file("sometext.txt")`, b) use it as an argument in a method e.g. `:body_html => in_file("about-us.html")` or c) if you do want to display it right away without further processing, use puts, e.g. `puts in_file("text.txt")`
 
 ### Setting up the templates
+In `config.rb`, the line starting `article = {:template_fn => :article_page,` shows that the article template method must be named `article_page`.  Zurfbirb will look for that method in any `.rb` files in the `templates` folder. Therefore, set up a new `.rb` file in the template folder. You can name the file anything you like, it won't matter. I will name it `pages.rb`
+
+Inside pages.rb, put the following content:
+```ruby
+def article_page(title_str:, body_html:)
+top(title_str)
+open_body
+h1(title_str, :class =>"text-3xl text-violet-500")
+puts body_html
+close_body
+end
+```
+
+Then still in the `templates` directory (you could use the `html `directory or another directory but we will use `templates`), create a new file `about-us.html` because in `config.rb we said that the content for the `/about-us` URL was in a file called `about-us.html`. The `about-us.html` and `/about-us` nomenclature do NOT have to match. They happen to do so in this example but they do not have to. You get to decide these values in `config.rb`, which you can see if you inspect the templating area there. There is purposely very little convention in Zurfbirb.
+
+You are encouraged to add your own extra field(s) to modify this particular stet of templates.
+
+Put your desired html code in `about-us.html`, for example
+```html
+<p>This is the about us page</p>
+<p>This website is a random color generator. This website is written in Ruby!</p>
+```
+
+Similarly, create a `privacy-policy.html` file because that was what we said in `config.rb` for the privacy policy page content. Put some content in it, for example:
+```html
+<p>We are not tracking you. We are not using Google Analytics or any other analytics software. This is a test website. If our privacy policy changes we will update it here.</p>
+```
+Through this templating system, we have now created 2 new pages. What are the URLs of these pages? Look in the section we uncommented in `config.rb`. The value of the `:url` key tells us which urls they are - which is `/about-us` and `/privacy-policy`.
+
+Therefore, you want to navigate to yourhomepage/about-us and /privacy-policy. I assume you know what I mean by yourhomepage - on a remote server that would be http://your.droplet.ip.address and on a local install that would be http://localhost.
+
+This should "just work" and both pages should be visible at their respective URLs.
+
+See how the templating system passed the title onto the top function, and the title is visible in the browser tab? Easy, isn't it?
+
+## Step 5. Creating a menu
+
+Now that we have 3 pages, let’s create a menu to navigate between them. 
+
+While you could certainly create it as a partial like we did for the top method, I will illustrate a different option that is also available to you. Suppose in the case of making a menu, you already have an html menu somewhere from an old project, and you don’t want to waste time translating your existing html line by line into ruby methods such as `open_nav(:class =>`... etc
+
+In this situation, simply put your html menu into a file in the html directory. We will use the `in_file` method to access it. Let's work with this example menu, so make a file in the html directory and we can call it `menu.html`. Here we are using Tailwind classes, but you can feel free to use whatever you like - however, for those not using tailwind, you will miss out on seeing one thing - the background color change. It does not matter too much if you miss seeing it, but if you are not using tailwind and still want to see the background change then instead of these classes you can use something like `style="background-color:cyan"` in your html and then make subsequent changes accordingly when you get to that point later in this step. Again, if that seems to complicated for you just continue as written without tailwind, it will only affect 1 small thing on the menu that is OK to disregard.
+
+menu.html:
+```html
+<nav>
+<div class="bg-gray-600 grid grid-cols-3 gap-2 pt-1 pb-1"> 
+<div class="mx-auto rounded-md bg-cyan-200 min-w-30 text-center"><a href="/">Home</a></div> 
+<div class="mx-auto rounded-md bg-cyan-200 min-w-30 text-center"><a href="/about-us">About</a></div> 
+<div class="mx-auto rounded-md bg-cyan-200 min-w-30 text-center"><a href="/privacy-policy">Privacy Policy</a></div>
+</div>
+</nav>
+```
+Now we will create a partial so we can use menu as a method any time. Actually this example is simple enough that we could just do `puts in_file("menu.html")` when we want to use it. But for the sake of clarity, we will give it its own ruby method. So in `component_fns`, open the `partials.rb` file and add this code to it:
+```ruby
+def menu
+puts in_file("menu.html") 
+end
+```
+
+Now we want our templated pages to use the menu. Also our homepage. So in the `templates` folder, open `pages.rb` and insert a call to the menu method in the appropriate place right after `open_body`:
+```ruby
+def article_page(title_str:, body_html:)
+top(title_str)
+open_body
+menu
+h1(title_str, :class =>"text-3xl text-violet-500")
+puts body_html
+close_body
+end
+```
+We also need to call `menu` for the homepage, so in `routed/homegen.rb`, add it in after the `body` tag:

@@ -102,4 +102,43 @@ pg("Welcome to the random color generator!")
 close_body
 ```
 
-Re-load the page - it should still work. 
+Re-load the page - it should still work. All methods you define in all files in the `component_fns` directory are available for you to use anywhere at any time. So you can define as many methods as you want. If you write lots of methods, you can choose how to allocate them across different files within the `component_fns` directory. You can put as many or as few methods as you want in one file. I try to group them, so for example any partials such as `top`, `footer`, etc will be in `partials.rb` . I put logic specific to certain pages under their own different .rb files (but still in `component_fns` directory).
+
+Uh-oh. Can you see a looming problem with our new `top` method? It works for what we want now, but what about when we re-use it across different pages? The problem is that as currently written, all pages using the `top` method will wind up with the title "Random color generator" which we don’t want on every page. For example, our About page should be titled About. No problem, let’s just put an argument to that method. So go to `component_fns/partials.rb` and adjust the first and fourth lines to use an argument:
+```ruby
+def top(pagetitle)
+doctype_html
+open_head
+title(pagetitle)
+link(:rel => "stylesheet", :type => "text/css", :href => "/assets/styles/out.css")
+close_head
+end
+```
+
+Now reload the page. Oh no! it’s a blank page. In this case, its because in `homegen.rb` we forgot to put the argument when we called `top`. But if you didn’t know what the error was, you can inspect Apache’s error log. Let’s do that now. The errors will be displayed by the interpreter just like in any ruby program.
+
+So inspect the error log file. On a remote Linux server, the normal setup you did in this tutorial means that the error log is located at the Apache default of `/var/log/apache2/error.log`, so in your Webmin terminal window do ` sudo cat /var/log/apache2/error.log` (or to truncate output to most recent lines, do ` sudo cat /var/log/apache2/error.log|tail -50`)
+
+For your local Apache setup, check the Apache documentation for where the error log file is located in a default install on your operating system. You will want to look at the last lines as being the most recent.
+
+Regardless of how you inspect the file, the last few lines will look something like:
+```
+/home/newuser/public_html/mysite/component_fns/partials.rb:1:in `top': wrong number of arguments (given 0, expected 1) (ArgumentError)
+        from routed/homegen.rb:1:in `<top (required)>'
+        from /home/newuser/public_html/mysite/index.rb:116:in `load'
+        from /home/newuser/public_html/mysite/index.rb:116:in `<main>'
+```
+So you can see it’s easy to tell where the error is coming from using the error log - it told us we had the wrong number of arguments for the `top` method in `routed/homegen.rb`
+
+Lets fix that:
+
+In `routed/homegen.rb`, change the first line to contain the pagetitle argument
+
+```ruby
+top("Random color generator")
+```
+Now reload the page - it should work and the title should appear at the top tab.
+
+NOTE: (optional) you may wish to consider in the method definition for top, to include a default pagetitle in case you forget to specify one. 
+
+## 3. Building the logic for the home page color generator

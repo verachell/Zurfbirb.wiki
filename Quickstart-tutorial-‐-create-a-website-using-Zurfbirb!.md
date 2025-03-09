@@ -352,3 +352,44 @@ end
 puts in_file("menu.html")
 end
 ```
+We have the colors we want assigned to variables, but how to get them into the html code? Don’t worry, Zurfbirb has a method to easily replace text with the contents of variables. It’s actually a method better suited to forms (for example, client-side validation). But in this case we will use it to substitute the appropriate color on the menu button depending on which page we are on. 
+
+The method is named `sub_vars_in_trusted_str` As its name implies, this should only be used with strings whose content is known to you, for security reasons it should never be used on user input or other untrusted strings.
+
+`sub_vars_in_trusted_str` takes a string (e.g. our html code) and a hash of arguments and switches out areas labelled like this: `%%{}` For example, with arg of `:name => user` in the optional args, then `%%{name}` in str is converted to the string value of the passed argument variable e.g. the value of the variable user. **The reason we are using hash mapping is that the names inside `%%{}` can only contain alphabet characters.** Your actual variable names might contain other characters, and so as not to constrain your normal variable choice, we map those onto the `%%{}` variable names.  You can find out more about that method in the Zurfbirb core if you interested.
+
+So moving on, we need to make 3 small changes to `menu.html` to allow variable substitution. Go to `html/menu.html`. Instead of `bg-cyan-200` we are going to change this as follows:
+```
+<nav>
+<div class="bg-gray-600 grid grid-cols-3 gap-2 pt-1 pb-1"> 
+<div class="mx-auto rounded-md %%{hcol} min-w-30 text-center"><a href="/">Home</a></div> 
+<div class="mx-auto rounded-md %%{acol} min-w-30 text-center"><a href="/about-us">About</a></div> 
+<div class="mx-auto rounded-md %%{pcol} min-w-30 text-center"><a href="/privacy-policy">Privacy Policy</a></div>
+</div>
+</nav>
+```
+
+then go back to `component_fns/partials.rb` and change the final part of menu between the 2 end statements as follows so the whole thing looks like this:
+```ruby
+def menu
+onpagecolor = "bg-violet-200"
+homecolor = "bg-cyan-200"
+aboutcolor = "bg-cyan-200"
+privacycolor = "bg-cyan-200"
+if @plain_path == "/"
+homecolor = onpagecolor
+elsif @plain_path == "/about-us"
+aboutcolor = onpagecolor
+elsif @plain_path == "/privacy-policy"
+privacycolor = onpagecolor
+else
+# do nothing
+end
+
+unsub_menu = in_file("menu.html")
+sub_menu = sub_vars_in_trusted_str(unsub_menu, {:hcol => homecolor, :acol => aboutcolor, :pcol =>privacycolor})
+puts sub_menu
+end
+```
+Check the pages on your browser. This should just work. remember to regenerate your css if you do not have tailwindcss on `--watch`
+

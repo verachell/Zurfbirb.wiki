@@ -491,3 +491,128 @@ Now reload your home page. You will see the same form again, but if you try to s
 
 You can customize the csrf token mismatch error page if you prefer, to something themed to your other pages. Simply create a new page in the routed folder called for example `my-csrf-403-mismatch.rb`, and have it render with whatever method calls you want (e.g. `top`, `menu`, etc) to ensure it matches your other pages better. Then in `config/config.rb`, change the line `ERROR_TOKEN_MISMATCH_403  = "routed/default-token-mismatch-403.rb"` to reflect your new 403 path, e.g. `ERROR_TOKEN_MISMATCH_403  = "routed/my-csrf-403-mismatch.rb"` But there is no need to do that now, creating a pretty 403 page is something you can leave for later.
 
+Now we want to put in the csrf ability. So go back to `forms/comment-html.html` Right after the first line (`<form method="post" action="/">`) insert a new line:
+
+`%%{csrf}` 
+
+We still need to have it substitute the csrf for a proper token, which is done via `sub_vars_in_trusted_str`. Go to your `homegen.rb` page and replace the line beginning
+
+`puts in_file`...
+
+with
+
+`puts sub_vars_in_trusted_str(in_file("comment-html.html"))`
+
+You do not need to supply an argument here - in any method call to `sub_var_in_trusted_str` you always get a `%%{csrf}` substitution "for free"
+
+Now reload your home page. You will see that the form is there and when you go to view source code, you will see a csrf token. If you try to submit the form, no errors are displayed.
+
+So that is csrf protection in Zurfbirb in a nutshell, although as mentioned there are more features and settings you can customize in `config.rb`, for example you can choose to skip csrf checks for certain pages that would otherwise have them. You can also opt to specify URLs that are ONLY allowed as `POST` and which will give an error if trying to access with a `GET`.
+
+Now after that csrf detour, lets actually make the comment form work to submit comments to the database! We will also want to view the comments on the home page. 
+
+To ensure that our database doesn't grow beyond a certain size no matter how many spam submissions, we will only keep the newest 4 comments, erasing the old ones as we go. In the `component_fns` directory, create a new file called `comment_db_fns.rb` and put this code in it:
+```ruby
+require 'sequel'
+require 'sqlite3'
+require 'date'
+
+def display_comments
+unless DB.table_exists?(:comments)
+	DB.create_table(:comments) do
+		primary_key :id, null: false
+		DateTime :created, null: false
+		String :name
+		String :comment, null: false
+	end
+end
+entries = DB[:comments]
+if entries.count == 0 
+h4("No comments yet. Be the first to have your say!")
+else
+h3("The ", [entries.count.to](http://entries.count.to/)_s, " most recent comments:")
+ds3 = entries.order(:created).reverse
+results = ds3.all
+results.each{|h| pg(strong_v(h[:name]), ": ", h[:comment])
+}
+end
+end
+
+def delete_oldest_comment
+	# identifies oldest comment and deletes it. Returns true if something
+	# was deleted, false if no comments to delete
+	# this is useful to do as a way of pruning the database
+	# that way spam entries can't occupy more than a set amount of space
+if method_post?
+	comments_all= DB[:comments]
+	if comments_all.count > 0
+		# we have enough that we can delete one
+		# generate sql for items we want
+		ds = comments_all.order(:created)
+		# execute the query
+		results = ds.all
+		# find oldest
+		oldest_id = results.first[:id]
+		to_delete = comments_all.where(id: oldest_id)
+		# delete oldest
+		to_delete.delete
+		true
+	else
+		false
+	end
+else
+false
+end
+end
+
+def add_comment(text, uname = "anonymous user")
+if method_post?
+	entries = DB[:comments]
+	entries.insert(comment: text, created: [Time.now](http://time.now/), name: uname)
+else
+false
+end
+end
+
+def add_comment_and_prune(text, uname = "anonymous user", num_comments_to_keep = 4)
+if method_post?
+	entries = DB[:comments]
+	if entries.count >= num_comments_to_keep
+		# need to prune to maintain same number of entries
+		delete_oldest_comment
+		# this would be better rewritten as a while loop, in case we somehow started
+		# with many more than num_comments_to_keep. That said, it still deletes
+		# 1 for every 1 it adds if we are above that amount, so number
+		# of entries is still constant
+	end
+	add_comment(text, uname)
+else
+false
+end
+end
+
+def submit_comment
+if method_post?
+# create a comments tables if it doesn't already exist
+unless DB.table_exists?(:comments)
+	DB.create_table(:comments) do
+		primary_key :id, null: false
+		DateTime :created, null: false
+		String :name
+		String :comment, null: false
+	end
+end
+entries = DB[:comments]
+acomment = @form_params["ucomment"][0..1000]
+sani_comment = Sanitize.fragment(acomment, SANITIZE_DEFAULT)
+nickname = @form_params["nickname"][0..30]
+if nickname.empty?
+nickname = "an anonymous user"
+else
+nickname = Sanitize.fragment(nickname, SANITIZE_DEFAULT)
+end
+add_comment_and_prune(sani_comment, nickname)
+end
+end
+```
+Here we are using sequel gem by Jeremy Evans to interface with the database. You can learn more about sequel at the official Sequel doc pages at https://sequel.jeremyevans.net/. Remember, you can use whatever you want in Zurfbirb - Activerecord and Postgresql, whatever, so long as you set up your database connection in `config/config.rb`

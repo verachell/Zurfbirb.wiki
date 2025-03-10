@@ -413,9 +413,9 @@ require 'date'
 DB = Sequel.sqlite('/home/newuser/zurfbirb_for_apache/user_comments.db')
 ```
 
-In the final line above, beginning DB (the database connection line), you will additionally need to modify the path. **If you are using sqlite with sequel as in this tutorial the database need not exist yet** - which makes it nice and easy. For remote install, instead of `newuser` the path needs to have your non-privileged user name. For local install, specify the full path of the directory that you made for the private key (i.e. the `zurfbirb_for_apache` one). In both cases, the full path needs to end with the filename of the desired database, in this case `user_comments.db`
+In the final line above, beginning DB (the database connection line), you will additionally need to modify the path. If you are using sqlite with sequel as in this tutorial the database need not exist yet - which makes it nice and easy. For remote install, instead of `newuser` the path needs to have your non-privileged user name. For local install, specify the full path of the directory that you made for the private key (i.e. the `zurfbirb_for_apache` one). In both cases, the full path needs to end with the filename of the desired database, in this case `user_comments.db`
 
-Remember to inspect your file system to **check that the directory actually exists and that that it is readable and writeable by the Apache user**. For a **remote install**, this should automatically be the case if you used the install script as directed. It should have created the `zurfbirb_for_apache` directory in your user's home directory (e.g. `/home/newuser` NOT your document root). You can check that the directory exists using the Webmin file manager or via terminal window command line. You should find that the `zurfbirb_for_apache` directory exists in the newuser’s home directory, and that it is readable and writeable by `www-data` (the Apache user for Linux). For **local install**, you would have set up this directory manually during install, so you will know what path to check.
+Remember to inspect your file system to **check that the directory you are specifying actually exists and that that it is readable and writeable by the Apache user**. For a **remote install**, this should automatically be the case if you used the install script as directed. It should have created the `zurfbirb_for_apache` directory in your user's home directory (e.g. `/home/newuser` NOT your document root). You can check that the directory exists using the Webmin file manager or via terminal window command line. You should find that the `zurfbirb_for_apache` directory exists in the newuser’s home directory, and that it is readable and writeable by `www-data` (the Apache user for Linux). For **local install**, you would have set up this directory manually during install, so you will know what path to check.
 
 For security reasons, you would want your database to be outside of your web root, which it is in the case of a remote install as per the instructions. 
 
@@ -462,3 +462,32 @@ close_div
 comment_form
 close_body
 ```
+Now we have a working copy of form submission (although nothing happens because we have not done submit logic yet). However, now is a good time to see csrf protecition which is built into the open_form method. Right click on the home page in browser, and go to view page source code. You will see that your browser produces this additional line within the form that looks something like this `<input type="hidden" name="RandomToken" value="15e3915a623017205f707f35a6fa3a7bf2e90ee3">` this is a csrf token. You have a reasonable amount of control over csrf settings, see more info on how this works in official docs here TO DO. But sensible defaults have been provided so that you do not need to touch the settings if you don't want to.
+
+You may be wondering if you can have csrf protection on forms created by html instead of ruby (e.g. one that you have done with `in_file` method). The answer is you can, but you have to  add this code `%%{csrf}` in the place in the form where you want your csrf code to appear and you need to call `sub_vars_in_trusted_str`. Therefore, there is the risk that you might forget to do this. Let's take a look at a working example of this strategy. For now, go to the `forms` directory and make a new file called `comment-html.html` and put this code in it. It is the exact same code as your Ruby form produced earlier, but without the csrf token. We will look at how to add it in after.
+
+```html
+<form method="post" action="/"> 
+<label for="nickname">Your name or nickname</label> 
+<br > 
+<input type="text" id="nickname" name="nickname" maxlength="50" class="rounded border-2 border-gray-400" > 
+<br > 
+<label for="ucomment">Enter your comment:</label> 
+<br > 
+<textarea required minlength="10" maxlength="1000" rows="5" cols="30" id="ucomment" name="ucomment" class="rounded border border-2 border-gray-400"> </textarea> 
+<br > 
+<input type="submit" value="Submit" class="p-2 bg-cyan-500 rounded" > 
+</form>
+```
+then in `routed/homegen.rb`, remove the line 
+
+`comment_form `
+
+and replace it with  
+
+`puts in_file("comment-html.html") `
+
+Now reload your home page. You will see the same form again, but if you try to submit it, because it has no csrf token, you will get an error message. You can also try this with an incorrect csrf value if you like. 
+
+You can customize the csrf token mismatch error page if you prefer, to something themed to your other pages. Simply create a new page in the routed folder called for example `my-csrf-403-mismatch.rb`, and have it render with whatever method calls you want (e.g. `top`, `menu`, etc) to ensure it matches your other pages better. Then in `config/config.rb`, change the line `ERROR_TOKEN_MISMATCH_403  = "routed/default-token-mismatch-403.rb"` to reflect your new 403 path, e.g. `ERROR_TOKEN_MISMATCH_403  = "routed/my-csrf-403-mismatch.rb"` But there is no need to do that now, creating a pretty 403 page is something you can leave for later.
+

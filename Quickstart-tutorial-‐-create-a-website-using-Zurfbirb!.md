@@ -405,7 +405,7 @@ We have already installed all the requirements for sqlite and sequel in our setu
 
 ### Connecting your database
 In config/config.rb, scroll to the database section. There are 4 lines you should uncomment, and one of them you will additionally need to modify. Uncomment these lines:
-```
+```ruby
 require 'sequel' 
 require 'sqlite3'
 require 'date'
@@ -413,100 +413,52 @@ require 'date'
 DB = Sequel.sqlite('/home/newuser/zurfbirb_for_apache/user_comments.db')
 ```
 
-In the last line above beginning DB (the database connection line), you will additionally need to modify the path. If you are using sqlite with sequel as in this tutorial **the database need not exist yet** - which makes it nice and easy. For remote install, instead of `newuser` the path needs to have your non-privileged user name. For local install, specify the full path of the directory that you made for the private key (i.e. the `zurfbirb_for_apache` one). In both cases, the full path needs to end with the filename of the desired database, in this case `user_comments.db`
+In the final line above, beginning DB (the database connection line), you will additionally need to modify the path. **If you are using sqlite with sequel as in this tutorial the database need not exist yet** - which makes it nice and easy. For remote install, instead of `newuser` the path needs to have your non-privileged user name. For local install, specify the full path of the directory that you made for the private key (i.e. the `zurfbirb_for_apache` one). In both cases, the full path needs to end with the filename of the desired database, in this case `user_comments.db`
 
-Remember to inspect your file system to **check that the directory actually exists and that that it is readable and writeable by the Apache user**. This should automatically be the case on a remote install if you used the install script as directed. It should have created the `zurfbirb_for_apache` directory in your user's home directory - check that it exists using the webmin file manager or via terminal window command line. You should find that the zurfbirb_for_apache directory exists in the newuser’s home directory, and that it is readable and writeable by www-data (the Apache user for Linux). 
+Remember to inspect your file system to **check that the directory actually exists and that that it is readable and writeable by the Apache user**. For a **remote install**, this should automatically be the case if you used the install script as directed. It should have created the `zurfbirb_for_apache` directory in your user's home directory (e.g. `/home/newuser` NOT your document root). You can check that the directory exists using the Webmin file manager or via terminal window command line. You should find that the `zurfbirb_for_apache` directory exists in the newuser’s home directory, and that it is readable and writeable by `www-data` (the Apache user for Linux). For **local install**, you would have set up this directory manually during install, so you will know what path to check.
 
+For security reasons, you would want your database to be outside of your web root, which it is in the case of a remote install as per the instructions. 
 
+**Note:** there is nothing stopping you from locating your database elsewhere on the server, so long as the path of permissions allows www-data to read and write to that directory. You have a lot of choice in what you do, but sensible defaults have been provided.
 
-For security reasons, you would want your database to be outside of your web root, which it is in this case. 
+Once you have uncommented those lines and changed the DB location path to reflect your path, you are ready to move on.
 
+Let's start our first form. You could put it in the `forms` directory or `component_fns` as for partials. it doesn't really matter, it is personal preference. Also, if instead of Ruby you prefer to do your forms using html, that is fine too - you would do it as you did for the menu. 
 
+Zurfbirb has csrf protection built in by default in ruby-made forms using the Zurfbirb `open_form` method as we are about to do. This will be explained as we go. But you can add it to html forms as well with `%%{csrf}` in the form and then a call to string replacement using `sub_vars_in_trusted_str` without arguments (unless you have other substitutions to make at that time). We will cover that too.
 
-Note: there is nothing stopping you from locating your database elsewhere on the server, so long as the path of permissions allows www-data to read and write to that directory. You have a lot of choice in what you do, but sensible defaults have been provided.
-
-
-
-Once you have uncommented those lines and changed the DB location path to reflect your new user,s name insted of newuser, you are ready to move on.
-
-
-
-Let’s start our first form. You could put it in the forms directory or component_fns as for partials. it doesnt really matter, it is personal preference. Also, if instead of Ruby you prefer to do your forms in html, that is fine too - you would do it as you did for nav. 
-
-
-
-Ruby has csrf protection built in by default in ruby-made forms like the one we are about to do. This will be explained as we go. But you can add it to html forms as well with %%{csrf} in the form and then a call to string replacement using sub_vars_in_trusted_str without arguments (unless you have other substitutions to make at that time). We will cover that too.
-
-
-
-In the component_fns folder, create a new file called comments.rb. Inside it, put this text:
-
-
-
+In the `component_fns` folder, create a new file called `comments.rb`. Inside it, put this text:
+```ruby
 def comment_form
-
 h4("add your comment!")
-
 open_form(:method => "post", :action => "/")
-
 label("Your name or nickname", :for => "nickname")
-
 br
-
 input(:type => "text", :id => "nickname", :name => "nickname", :maxlength => "50", :class => "rounded border-2 border-gray-400")
-
 br
-
 label("Enter your comment:", :for => "ucomment")
-
 br
-
 open_textarea_required(:minlength => "10", :maxlength => "1000", :rows => "5", :cols => "30", :id => "ucomment", :name => "ucomment", :class => "rounded border border-2 border-gray-400")
-
 close_textarea
-
 br
-
 input(:type => "submit", :value => "Submit", :class => "p-2 bg-cyan-500 rounded")
-
 close_form
-
 end
+```
 
-
-
-
-
-In a production site you would want to have something to discourage bot submissions in there, for example a honeypot or captcha. But in this case we will proceed with it as is.
-
-
-
-in your homegen.rb, call comment_form as shown below. The form will be visible (although it won’t do anything yet).
-
-
-
+In a production site you would want to have something to discourage bot submissions in there, for example a honeypot or captcha. But in this case we will proceed with it as is. In your `homegen.rb`, call `comment_form` as shown below. The form will be visible (although it won’t do anything yet).
+```ruby
 top("Random color generator")
-
 open_body
-
 menu
-
 h1("Random color generator", :class =>"text-3xl text-violet-500")
-
 pg("Welcome to the random color generator!")
-
 col_arr = gen_color_array(8)
-
 col_arr.each{ |acolor|
-
 open_div(:style => "background-color:#{acolor}")
-
 pg(span_v(acolor, :style => "background-color:white"), :style => "text-align:center")
-
 close_div
-
 }
-
 comment_form
-
 close_body
+```

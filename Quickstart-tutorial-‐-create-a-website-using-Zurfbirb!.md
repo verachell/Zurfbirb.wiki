@@ -633,3 +633,112 @@ close_div
 Now reload your home page. You can accept comments now! Give it a try. One improvement to make would be not accepting comments with a blank comment field. Another would be not accepting resubmissions of an existing comment. For nowthough, we will move on. 
 
 ## 7. Favoriting colors
+We want to have the ability for favoriting and unfavoriting colors, and then display the user’s favorites. Here we will make use of javascript cookies. In the scripts directory, make a file called `colfaves.js` and put this text in it:
+
+```javascript
+<script>  
+function getCookie(cname) {
+// credit: this function from https://www.w3schools.com/js/js_cookies.asp
+  let name = cname + "=";
+  let decodedCookie = decodeURIComponent(document.cookie);
+  let ca = decodedCookie.split(';');
+  for(let i = 0; i <ca.length; i++) {
+    let c = ca[i];
+    while (c.charAt(0) == ' ') {
+      c = c.substring(1);
+    }
+    if (c.indexOf(name) == 0) {
+      return c.substring(name.length, c.length);
+    }
+  }
+  return "";
+}
+
+function addFaves(str) {
+let delim = '^';
+let favecookie = getCookie('faves');
+if (favecookie.includes(str)) {
+return false;
+} else {
+let newval = favecookie + str + delim;
+document.cookie = 'faves=' + newval;
+return true;
+}}
+
+function removeFaves(str) {
+let delim = '^';
+let favecookie = getCookie('faves');
+let torem = str + delim;
+let removed = favecookie.replace(torem, "");
+document.cookie = 'faves=' + removed;
+}
+
+function colkeepFunction(){
+var caller = [event.target](http://event.target/);
+iden = [caller.id](http://caller.id/);
+if (caller.checked == true){
+addFaves([caller.id](http://caller.id/));
+} else {
+removeFaves([caller.id](http://caller.id/));
+}
+}
+</script>
+```
+Then in `homegen.rb`, change the contents of `col_arr.each` as follows, to include the checkbox and link that color code to the color keeping javascript function in the previous file:
+```ruby
+...
+col_arr.each{ |acolor|
+colcode = acolor[1,6]
+chbox = ' <input type="checkbox" class="checkbox" name="' + colcode + '" id="' + colcode + '" onclick="colkeepFunction()"> '
+open_div(:style => "background-color:#{acolor}")
+pg(span_v(acolor, :style => "background-color:white"), chbox, :style => "text-align:center")
+close_div
+}
+...
+```
+and at the end, before closing body tag, put
+
+`puts in_file("colfaves.js")`
+
+So your homegen.rb should look like this:
+```ruby
+top("Random color generator")
+open_body
+menu
+h1("Random color generator", :class =>"text-3xl text-violet-500")
+pg("Welcome to the random color generator!")
+col_arr = gen_color_array(8)
+col_arr.each{ |acolor|
+colcode = acolor[1,6]
+chbox = ' <input type="checkbox" class="checkbox" name="' + colcode + '" id="' + colcode + '" onclick="colkeepFunction()"> '
+open_div(:style => "background-color:#{acolor}")
+pg(span_v(acolor, :style => "background-color:white"), chbox, :style => "text-align:center")
+close_div
+}
+puts sub_vars_in_trusted_str(in_file("comment-html.html"))
+br
+if method_post?
+submit_comment
+end
+br
+open_div(:class => "bg-yellow-200 rounded-xl m-5 p-2")
+display_comments
+close_div
+puts in_file("colfaves.js")
+close_body
+```
+This should work in the cookies, in the sense that you can reload the page, inspect cookies wtih F12, check and uncheck the boxes and watch cookie content change for the faves cookie. When looking at the `faves` cookie in Chromium, you may need to reload the page to see the cookies in the storage.
+
+Unfortunately the cookies are in plaintext since on-page if we want to set and unset cookies we have to do it in Javascript. And when we are in Javascript we cannot "reach up" into Zurfbirb's file session handler. Since this is not sensitive info it is ok but if it were sensitive info it would be a problem. FYI - if on a remote server you see cookies for `redirect`, `sid`, and `testing`, these come from Webmin and not from Zurfbirb. You can try this in a different browser or device. The `zb_lang` cookie is from Zurfbirb and we will learn more about it later.
+
+Once we retrieve our cookies we can certainly store that information in the session handler if we wish to do so. In this case we will simply do it via cookies. We will work with the session handler after this section is completed.
+
+Right now we will create a new page where we retrieve those faves cookies and tell the user what their favorite colors were.
+
+We are not using the same template as the `about` and `privacy-policy` pages since our faves page depends on the content of faves cookies - although if we were determiend to do it that way, we could. If so, we would simply put the body field to an empty string in config.rb wheen we define the page, then in the template file put query logic `if @plain_path == "/faves"`...[do the logic of displaying favorite colors], else display body html. However that is rather pointless and clunky. 
+
+Another option is to route the "/faves" url similarly to what we did for the home page (using `relate_root` array, adding `"/faves" => "routed/faves.rb"` to the array). It would certainly work, but can you see quickly how this would get repetitive if you later had many urls with the same pattern (url corresponding to a .rb file of the same name)? 
+
+To help when you have this pattern, Zurfbirb has a folder called `public_auto_urls`. Any `.rb` file you put into there automatically is shown at that url minus the .rb. So the example we will do is with faves, where we will put a `faves.rb` file in `public_auto_urls`, and when we navigate the browser to `/faves` it will display the content from the `faves.rb` file. In addition to pages such as the one we are about to create, I also find it useful for creating quick mock-ups or for troubleshooting and debugging in Ruby beyond the info that you get in the Apache error file.
+
+So create a file called `faves.rb` inside `public_auto_urls`

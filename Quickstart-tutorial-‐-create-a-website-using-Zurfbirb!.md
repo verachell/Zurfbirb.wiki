@@ -616,3 +616,20 @@ end
 end
 ```
 Here we are using sequel gem by Jeremy Evans to interface with the database. You can learn more about sequel at the official Sequel doc pages at https://sequel.jeremyevans.net/. Remember, you can use whatever you want in Zurfbirb - Activerecord and Postgresql, whatever, so long as you set up your database connection in `config/config.rb`
+
+Then in your `homegen.rb` in the routed folder, between the last 2 lines `puts sub_vars`... and `close_body`, insert these lines to do the database work:
+```ruby
+...
+br
+if method_post?
+submit_comment
+end
+br
+open_div(:class => "bg-yellow-200 rounded-xl m-5 p-2")
+display_comments
+close_div
+...
+```
+Now reload your home page. You can accept comments now! Give it a try. One improvement to make would be not accepting comments with a blank comment field. Another would be not accepting resubmissions of an existing comment. For nowthough, we will move on. 
+
+## Favoriting colors

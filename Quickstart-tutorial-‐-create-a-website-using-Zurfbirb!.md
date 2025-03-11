@@ -632,4 +632,4 @@ close_div
 ```
 Now reload your home page. You can accept comments now! Give it a try. One improvement to make would be not accepting comments with a blank comment field. Another would be not accepting resubmissions of an existing comment. For nowthough, we will move on. 
 
-## Favoriting colors
+## 7. Favoriting colors

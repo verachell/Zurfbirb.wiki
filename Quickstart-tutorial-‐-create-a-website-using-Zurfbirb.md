@@ -143,7 +143,7 @@ Go to `component_fns` and create a new file, you can call it anything, I will ca
 In the `colors.rb` file, put this method in which generates an array with strings of random hex colors:
 ```ruby
 def gen_color_array(how_many)
-	result = [Array.new]
+	result = Array.new
 	nums = *("0".."9")
 	letts = *("A".."F")
 	hexdig = nums + letts

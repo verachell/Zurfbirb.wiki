@@ -23,9 +23,7 @@ Log into webmin as root
 
 go to Webmin menu -> Servers -> Apache
 
-Click on the tab at top labeled Global Configuration. Then click on Apache Module Configuration
-
-Then add `cgi` by clicking on it (not cgid) AND also `rewrite`
+Click on the tab at top labeled Global Configuration. Then click on Configure Apache Modules. Then add `cgi` by clicking on it (not cgid) AND also `rewrite`
 
 Then click Enable Selected Modules and then Save
 

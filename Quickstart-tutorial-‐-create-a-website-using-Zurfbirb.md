@@ -526,7 +526,7 @@ entries = DB[:comments]
 if entries.count == 0 
 h4("No comments yet. Be the first to have your say!")
 else
-h3("The ", [entries.count.to](http://entries.count.to/)_s, " most recent comments:")
+h3("The ", entries.count.to_s, " most recent comments:")
 ds3 = entries.order(:created).reverse
 results = ds3.all
 results.each{|h| pg(strong_v(h[:name]), ": ", h[:comment])
@@ -564,7 +564,7 @@ end
 def add_comment(text, uname = "anonymous user")
 if method_post?
 	entries = DB[:comments]
-	entries.insert(comment: text, created: [Time.now](http://time.now/), name: uname)
+	entries.insert(comment: text, created: Time.now, name: uname)
 else
 false
 end

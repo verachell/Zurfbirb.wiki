@@ -813,28 +813,29 @@ The good news is that the session handler is designed to "just work" with a mini
 
 You may set it to false, but that is only recommended for debugging purposes and not for production. I cannot think of any other use case for unencrypted file sessions.
 
+Let’s dive in! While there are many methods in the ZBFileSession class, only a few are expected to be called by you. The most useful one is `get_session(id ...)`, which will return either false if there is no session associated with that ID, or a session object if there is a session associated with that ID. 
 
+Hold on! How do we know the current user's session ID? The session ID is stored in a cookie. **We therefore want to know the session cookie name, since in that cookie the ID is stored.** Some of the methods we want will therefore be in the ZBcookies module. Since cookies are also used in csrf, some of the cookie methods we want are in the ZBcsrf module. Those modules are mixins so we can just use their methods as is.
 
-Let’s dive in! While there are many methods in the ZBFileSession class, only a few are expected to be called by you. The most useful one is 
+The method we will need is `find_sess_cookie_name` (from ZBcsrf). Alternatively, we could also check in `config/sess-file-vars.rb` and see what `SESS_NAME` is set to. But to be certain, `find_sess_cookie_name` will tell you what Zurfbirb thinks the session cookie name is called.
 
-get_session(id …), which will return either false if there is no session associated with that ID, or a session object if there is a session associated with that ID. 
+But before we get too far ahead into methods and variables, we will make a new page where the user will view their navigation. But for now we will use that page to learn a bit more about how the session handler works.
 
+So, make a page called `viewed.rb` in `public_auto_urls` since we plan to show the user viewed pages there. Put the following code in it so it looks similar to other pages, with a menu etc. We won’t put viewed itself in the menu.
+```ruby
+top("Your viewed pages")
+open_body
+menu
+h1("The pages you viewed", :class =>"text-3xl text-violet-500")
+pg("Here are the pages you viewed in the order you viewed them:")
+hr
+br
+hr
+close_body
+```
+**NOTE:** any pages you wish to be invisible, add their path e.g. `/my-debugging-stuff` to the unpublished array in `config/config.rb` - of course, this will make them invisible to you too! But it is a good way to "turn off" certain pages while you’re not using them. When you want to work on a page, you can turn it on by removing that particular path from the unpublished array. So you can turn pages off and on as needed by adding or removing them from the unpublished array.
 
+Look at your /viewed page in the browser. We will use the space between the horizontal lines to check on some variables to help us learn, if you are not sure what your session cookie name is. You don't need to go through this process normally - you should be able to figure out the session cookie name from `config/sess-file-vars.rb` in the line `SESS_NAME = ...` But since this is a tutorial we will look at all the nuts and bolts.
 
-Hold on! How do we know the current session ID? Don’t worry, we can query cookies for that. 
+By default the session cookie name will be `zb_lang` (which is purposely vague). You can call it anything you want in `config/sess-file-vars.rb`. In my example here, it is `zb_lang`
 
-
-
-The session ID is stored in a cookie. We therefore want to know the session cookie name, since inthat cookie the ID is stored. Some of the methods we want will therefore be in the ZBcookies module. Since cookies are also used in csrf, some of the cookie methods we want are in the ZBcsrf module. Those modules are mixins so we can just use their methods as is.
-
-
-
-The method we will need is find_sess_cookie_name (from ZBcsrf). (We could also check in config/sess-file-vars.rb and see what SESS_NAME is set to). But to be certain, find_sess_cookie_name will tell you what zurfbirb thinks it is called.
-
-
-
-But before we get too far ahead into methods and variable:
-
-
-
-we will make a new page where the user will view their navigation. 

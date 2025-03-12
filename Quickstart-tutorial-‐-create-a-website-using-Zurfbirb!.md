@@ -737,8 +737,104 @@ Right now we will create a new page where we retrieve those faves cookies and te
 
 We are not using the same template as the `about` and `privacy-policy` pages since our faves page depends on the content of faves cookies - although if we were determiend to do it that way, we could. If so, we would simply put the body field to an empty string in config.rb wheen we define the page, then in the template file put query logic `if @plain_path == "/faves"`...[do the logic of displaying favorite colors], else display body html. However that is rather pointless and clunky. 
 
-Another option is to route the "/faves" url similarly to what we did for the home page (using `relate_root` array, adding `"/faves" => "routed/faves.rb"` to the array). It would certainly work, but can you see quickly how this would get repetitive if you later had many urls with the same pattern (url corresponding to a .rb file of the same name)? 
+Another option is to route the `/faves` url similarly to what we did for the home page (using `relate_root` array, adding `"/faves" => "routed/faves.rb"` to the array). It would certainly work, but can you see quickly how this would get repetitive if you later had many urls with the same pattern (url corresponding to a .rb file of the same name)? 
 
 To help when you have this pattern, Zurfbirb has a folder called `public_auto_urls`. Any `.rb` file you put into there automatically is shown at that url minus the .rb. So the example we will do is with faves, where we will put a `faves.rb` file in `public_auto_urls`, and when we navigate the browser to `/faves` it will display the content from the `faves.rb` file. In addition to pages such as the one we are about to create, I also find it useful for creating quick mock-ups or for troubleshooting and debugging in Ruby beyond the info that you get in the Apache error file.
 
-So create a file called `faves.rb` inside `public_auto_urls`
+So create a file called `faves.rb` inside `public_auto_urls` and put this in it:
+```ruby
+top("Your favorites")
+open_body
+menu
+h1("Your favorite colors", :class =>"text-3xl text-violet-500")
+pg("Here are your favorite colors that you selected using the checkboxes")
+close_body
+```
+We will put the logic in shortly, but first lets make sure we can see the page. Navigate to `/faves` on your browser and you will see the page. Before putting in the logic for displaying favorites, what else is missing? A link to the faves page on the menu! Lets make this easier on ourselves for this quick example by adding a second line to the menu just for the faves page. Go to the `html` directoryt, then `menu.html` and place these lines just before closing the `</nav>` tag:
+```html
+...
+<div class="pr-15 bg-stone-800 text-right text-white">
+<a href="/faves"><span style="color:red"> &hearts; </span>Your favorite colors</a>
+</div>
+```
+OK, now we can access the faves page easily from any other page.
+
+In the `public_auto_urls` directory, modify your `faves.rb` to include the code for accessing the faves cookie and displaying favorite colors. Note, the faves cookie is unencrypted so we are using the unencrypted cookie methods of Zurfbirb:
+```ruby
+top("Your favorites")
+open_body
+menu
+h1("Your favorite colors", :class =>"text-3xl text-violet-500")
+pg("Here are your favorite colors that you selected using the checkboxes:")
+if unencrypted_cookie_exist?("faves")
+# the cookie at least exists, may have empty content
+favestr = unencrypted_cookie_value("faves")
+if favestr.match?(/[0-9A-F]/)
+favearr = favestr.split("^")
+open_div(:style => "display:grid; grid-template-columns: auto auto auto; ")
+favearr.each{|colcode| 
+hexcol = "#" << colcode
+bkgstyle = "background-color: " + hexcol
+open_div(:style => bkgstyle)
+pg(span_v(hexcol, :style => "background-color:white"), :style => "text-align:center")
+close_div
+}
+close_div
+else
+# we have a cookie but it is empty
+pg("No current favorites. It looks like you may have had some previously, but may have unfavorited them")
+end
+else
+# cookie does not exist
+pg("No favorites found! To get favorites, click the checkbox of colors you like on the home page")
+end
+pg("&nbsp;")
+hr
+close_body
+```
+Now when you look at the /faves page you can see which colors were your favorites. 
+
+Notice that we have done this without the file session handler - we simply used javascript to set unencrypted cookies, and on the faves page we used Zurfbirb's cookie module methods to access these cookies.
+
+Now you can favorite and unfavorite colors, and you should see these reflected at `/faves`
+
+## 8. File session handler
+But what if we want to do something that requires the file session handler? For this example, let’s tell the user what pages he or she browsed, in the order they were browsed. Yes, it’s a bit big-brother-ish but it’s easy to implement with the data we already have. First, update your privacy policy in your `templates/privacy-policy.html` to indicate this. Add this line:
+```
+<p>We tell you what pages on this site you browsed, but we forget about you when you close your browser, or after 15 minutes of inactivity on our site. No-one else sees the list of pages you browsed, only you.</p>
+```
+**Note:** the 15 minutes comes from the default session expiry time of zurfbirb's file session handler class, seen in `core/ZBFileSession.rb`
+
+OK, now that this is in our privacy policy, we will move on. The session handler allows you to store any number of variables, although they are all converted to string. You cannot store an object variable, the session handler expects a string (no serializer/deserializer). It is up to you to convert to and from strings.
+
+The good news is that the session handler is designed to "just work" with a minimum of info supplied by you - in other words, sensible defaults are assumed (one of which is encryption of the session file contents by default). If you know what you are doing you may override these. The encryption is set in `config/sess-file-vars.rb` in the line 
+
+`ZB_ENCRYPT_FILE_SESS = true `
+
+You may set it to false, but that is only recommended for debugging purposes and not for production. I cannot think of any other use case for unencrypted file sessions.
+
+
+
+Let’s dive in! While there are many methods in the ZBFileSession class, only a few are expected to be called by you. The most useful one is 
+
+get_session(id …), which will return either false if there is no session associated with that ID, or a session object if there is a session associated with that ID. 
+
+
+
+Hold on! How do we know the current session ID? Don’t worry, we can query cookies for that. 
+
+
+
+The session ID is stored in a cookie. We therefore want to know the session cookie name, since inthat cookie the ID is stored. Some of the methods we want will therefore be in the ZBcookies module. Since cookies are also used in csrf, some of the cookie methods we want are in the ZBcsrf module. Those modules are mixins so we can just use their methods as is.
+
+
+
+The method we will need is find_sess_cookie_name (from ZBcsrf). (We could also check in config/sess-file-vars.rb and see what SESS_NAME is set to). But to be certain, find_sess_cookie_name will tell you what zurfbirb thinks it is called.
+
+
+
+But before we get too far ahead into methods and variable:
+
+
+
+we will make a new page where the user will view their navigation. 

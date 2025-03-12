@@ -107,7 +107,7 @@ _Note: This is slightly different to how it's done on a remote Linux server. On 
 ### Set up your configs file appropriately
 In the `config` directory, edit the file `config.rb` as follows:
 
-- Uncomment the line saying `DOC_ROOT = "/path/to/webroot"` and change it to specify your web root (as an absolute path, as in the example)
+- Uncomment the line saying `DOC_ROOT = "/path/to/webroot"` and change it to specify your web root (as an absolute path)
 
 save and close
 

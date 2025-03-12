@@ -499,7 +499,7 @@ with
 
 `puts sub_vars_in_trusted_str(in_file("comment-html.html"))`
 
-You do not need to supply an argument here - in any method call to `sub_var_in_trusted_str` you always get a `%%{csrf}` substitution "for free"
+You do not need to supply an argument here - in any method call to `sub_vars_in_trusted_str` you always get a `%%{csrf}` substitution "for free"
 
 Now reload your home page. You will see that the form is there and when you go to view source code, you will see a csrf token. If you try to submit the form, no errors are displayed.
 

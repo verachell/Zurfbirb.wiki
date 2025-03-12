@@ -1119,3 +1119,70 @@ However, you can shortcut all of this and just stick with the last step we did: 
 The session ID is important because if your user has a session ID, you will want to store variables (in this case, pages they have browsed) associated with this ID. But you also want to cover the case where there is no session running so that you can create a new session to store the pages they have browsed.
 
 We will put this logic in a partial. Go to the `component_fns` directory and create a new file `browsed.rb` where we will write the methods we need to handle it. In `browsed.rb` put these methods:
+```ruby
+def add_viewed
+# Adds current plain path to the variable viewed in session file
+# if no session exists yet, a new one is created and path is added
+# does not return a value
+delim = "["
+if client_sess_cookie_exist? and ZBFileSession.sess_id_exist?(sess_cookie_value)
+# there is an existing session, retrieve it
+curr_sess = ZBFileSession.get_session(sess_cookie_value)
+# check if the viewed var exists
+if curr_sess.var_exist?("viewed")
+newval = curr_sess.get_one_var("viewed") + @plain_path + delim
+else
+newval = @plain_path + delim
+end
+# update the variable
+curr_sess.update_one_var("viewed", newval)
+else
+# no session exists - create one, also set sess cookie
+curr_sess = [ZBFileSession.new](http://zbfilesession.new/)
+newval = @plain_path + delim
+curr_sess.update_one_var("viewed", newval)
+set_cookie_js(find_sess_cookie_name, curr_sess.sess_id)
+end
+end
+
+def get_viewed
+# returns the array representing the viewed path
+delim = "["
+if client_sess_cookie_exist? and ZBFileSession.sess_id_exist?(sess_cookie_value)
+curr_sess = ZBFileSession.get_session(sess_cookie_value)
+# check if the viewed var exists
+if curr_sess.var_exist?("viewed")
+return curr_sess.get_one_var("viewed").split(delim)
+end
+end
+# fallback to empty array if sess, cookie or viewed is non-existent
+[Array.new](http://array.new/)
+end
+```
+OK, now you want every page to call `add_viewed`, so since every page calls `top` anyway, we can put in the `top` function in `component_fns/partials.rb`. Put it just before closing the head tag:
+```ruby
+def top(pagetitle)
+doctype_html
+open_head
+title(pagetitle)
+link(:rel => "stylesheet", :type => "text/css", :href => "/assets/styles/out.css")
+add_viewed
+close_head
+end
+```
+Then in `public_auto_urls`, update your `viewed.rb` as follows:
+```
+top("Your viewed pages")
+open_body
+menu
+h1("The pages you viewed", :class =>"text-3xl text-violet-500")
+pg("Here are the pages you viewed in the order you viewed them. Remember, \"/\" represents the home page:")
+viewed_arr = get_viewed
+open_ol
+viewed_arr.each{|path| li(path)}
+close_ol
+close_body
+```
+Now look at the `/viewed` page. Browse more pages and then go back to the `/viewed` page. It will tell you which pages you browsed in the order you browsed them. 
+
+This concludes the Quickstart Tutorial. Most of the tools neeed for creating a new site were in this tutorial. However, you should also take a look at the Zurfbirb docs on a different page in this Wiki for more details on methods used here, as well as other Zurfbirb methods that were not used in this tutorial.

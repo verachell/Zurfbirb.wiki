@@ -125,7 +125,7 @@ sudo apt update
 sudo apt-get install ruby-full
 ```
 
-remember, when it prompts you for password you need to give the new user password for Ubuntu, which is not necessarily the same one as you used when you logged into Webmin.
+remember, when it prompts you for password you need to give the new user password for Ubuntu or Debian (the one you created when you first created that new user), which is not necessarily the same one as you used when you logged into Webmin.
 
 When the ruby install is done, to find out what version of ruby you now have, type
 

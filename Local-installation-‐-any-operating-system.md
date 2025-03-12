@@ -142,7 +142,7 @@ If you don't see the home page or you get an error message, do these things:
 
 - be sure all .rb files are executable by the Apache user (index.rb, both files in the config folder, files in the routed folder, all files in core folder) 
 
-- check error log at /var/log/apache2/error.log This will give you clues what is going on.
+- check error log at `/var/log/apache2/error.log` This will give you clues what is going on.
 
-If none of this puts you on the right track, raise an issue on the repo.
+If none of this puts you on the right track, raise an issue on the repository
 

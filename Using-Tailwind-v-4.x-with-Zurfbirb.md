@@ -3,7 +3,7 @@ You might want to work with tailwind css. This is completely optional - you coul
 Navigate to your document root, then to `assets/styles`
 
 ## Download the latest version of the standalone tailwind CLI from GitHub
-On a browser window, go to https://github.com/tailwindlabs/tailwindcss/releases/ (this should be for v 4.x of Tailwind). Download the latest version of tailwind depending on if you've installed Zurfbirb on a remote server or locally:
+On a browser window, go to https://github.com/tailwindlabs/tailwindcss/releases/ (this should be for v 4.x of Tailwind). Here is how to download the latest version of tailwind depending on if you've installed Zurfbirb on a remote server or locally:
 
 ### Remote server instructions for tailwind
 For the remote server the release you want would be `tailwindcss-linux-x64`, then right click and copy link. Then in your server terminal window, navigate to the `assets/styles` directory inside your document root and then do:

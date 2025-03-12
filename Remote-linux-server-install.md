@@ -196,7 +196,7 @@ and the ruby gems and their other system dependencies you need will be installed
 Then skip ahead to "Running the Install Script"
 
 #### For those using a ruby version manager...
-If instead you are using a ruby version manager (whether locally or on the server) you won’t want to install the gems as sudo which is how the helper script does it. Instead, you want to do (in terminal, as non-privileged user) and in your document root directory (the directory containing `test.pl` etc - NOT the zurfbirb directory inside that):
+If instead you are using a ruby version manager, you won’t want to install the gems as sudo which is how the helper script does it. Instead, you want to do (in terminal, as non-privileged user) and in your document root directory (the directory containing `test.pl` etc - NOT the zurfbirb directory inside that):
 
 ```
 sudo apt-get install build-essential

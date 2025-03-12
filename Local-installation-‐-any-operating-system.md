@@ -24,7 +24,7 @@ Next, **edit your Apache configuration file** to ensure you have these directive
 
 Then ensure you can serve a home page of your own in static html (e.g. a file called index.html that contains something like `<h1>Hello World</h1>`) 
 
-You may serve this home page from the default Apache web root directory it gives you at install, or you may host it from another directory on your machine, as long as you are now able to see your new page at http://localhost (again, a custom port number is OK). 
+You may serve this home page from the default Apache web root directory it gives you at install, or you may host it from another directory on your machine, as long as you are now able to see your new page at `http://localhost` (again, a custom port number is OK). 
 
 Now, whatever this directory is that contains your new static html file, will be your **web root** or **document root**. Important: **Make a note of this directory, you will need it later!** 
 
@@ -128,6 +128,8 @@ You can make the filename values for the `.txt` and `.key` files anything you wa
 ### Done - now check localhost
 You are done now, and if you point your browser to `http://localhost` you should be able to see the default Zurfbirb home page. 
 
+If everything is OK and you have the home page, move on to the tutorial for setting up an example site at https://github.com/verachell/Zurfbirb/wiki/Quickstart-tutorial-%E2%80%90-create-a-website-using-Zurfbirb 
+
 #### Troubleshooting
 
 If you don't see the home page or you get an error message, do these things:
@@ -136,7 +138,7 @@ If you don't see the home page or you get an error message, do these things:
 
 - check that the directory you created e.g. `zurfbirb_for_apache` exists where you think it is (NOT the web root) - AND that it the Apache user has r,w,x perms). Ensure the actual directory matches the spelling you gave in `config/sess-file-vars.rb`
 
-- on the browser, navigate to localhost/404.html. If that goes ok then your basic setup is good but something is going on with your ruby situation. Double check previous steps, including installation of gems.
+- on the browser, navigate to `localhost/404.html` If that goes ok then your basic setup is good but something is going on with your ruby situation. Double check previous steps, including installation of gems.
 
 - be sure all .rb files are executable by the Apache user (index.rb, both files in the config folder, files in the routed folder, all files in core folder) 
 

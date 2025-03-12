@@ -328,7 +328,7 @@ So in the menu method, we can query @plain_path. We will also create variables f
 
 
 
-In component_fns/partials.rb, go to the menu method. Insert these lines that show the color logic at the top of the menu function
+In `component_fns/partials.rb`, go to your `menu` method. Insert these lines that show the color logic at the top of the menu function
 ```ruby
 def menu
 onpagecolor = "bg-violet-200"

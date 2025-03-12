@@ -23,9 +23,7 @@ We will use some of these configurable things in the creation of this websites, 
 
 We want the homepage to be our random color generator.
 
-The best way to do this is to create a new file in the `routed` directory. Let's call it `homegen.rb`
-
-Put these contents in the file:
+The best way to do this is to create a new file in the `routed` directory. Let's call it `homegen.rb` Put these contents in the file:
 ```ruby
 doctype_html
 open_head
@@ -48,9 +46,7 @@ link(:rel => "stylesheet", :type => "text/css", :href => "/assets/styles/out.css
 
 Zurfbirb does not try to police what you are doing when calling the html-generating methods, so you’re free to do what you want. It will let you put any attributes on any html generating function. So for example, you could technically put `:rel => "applepie"` instead of  `:rel => "stylesheet"`. It wouldn’t make sense to the browser, but it is assumed that you know what html you are trying to generate. Thus, **if new attributes become available in official HTML specs one day, you will be able to use them in Zurfbirb straight away.**
 
-
-
-Anyway, once you have the text pasted into `homegen.rb` go to config/config.rb and edit this line:
+Anyway, once you have the text pasted into `homegen.rb` go to `config/config.rb` and edit this line:
 
 `$relate_root = {"/" => "routed/default_homepage.rb"}`
 

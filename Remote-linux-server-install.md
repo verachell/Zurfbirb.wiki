@@ -170,7 +170,7 @@ It really should "just work" in ruby if the previous step in perl worked. Some t
 Assuming you can see the ruby html displayed in browser when navigating to `your.server.ip.adress/rubytest.rb`, move onto the next step
 
 ## Installing Zurfbirb
-On the GitHub repository for Zurfbirb, click on green Code button and download the zip file to your local machine anywhere (Downloads folder is fine, you can delete it later). It will be called something like Zurfbirb-main.zip or Zurfbirb-1-0-0.zip . Do not unzip it, leave it there.
+Get the latest release of Zurfbirb from GitHub at https://github.com/verachell/Zurfbirb/releases, click on Source Code (zip) to download the file to your local machine anywhere (in the Downloads folder is fine, you can delete it later). It will be called something like Zurfbirb-1-0-0.zip . Do not unzip it, leave it there.
 
 Now, in Webmin, make sure you are logged in as the non-privileged user. In the Webmin File Manager, navigate to the directory with the `rubytest.rb` and `test.pl` files. Click the Upload button in File manager, then select from your local machine the zipped package you got. Once it is uploaded into Webmin, click on it and choose Extract. It will ask about overwriting existing files - choose yes. 
 

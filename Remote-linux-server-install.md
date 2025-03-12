@@ -225,7 +225,7 @@ then do
 
 And then Zurfbirb will install. Do not worry if it says device or resource busy - if you do `ls -al` afterwards and it shows nothing, it's ok. It unpacks into the directory level above, i.e. the document root you set up.
 
-Then navigate in browser window to your server IP address, or if you used a domain name, the domain name. You should see the default home page for Zurfbirb. After this, we will move on to setting up an example page at TODO. First, we will remove unnecessary files. There is some troubleshooting info further below in case you are experiencing problems.
+Then navigate in browser window to your server IP address, or if you used a domain name, the domain name. You should see the default home page for Zurfbirb. After this, we will move on to setting up an example page at https://github.com/verachell/Zurfbirb/wiki/Quickstart-tutorial-%E2%80%90-create-a-website-using-Zurfbirb!  First, we will remove unnecessary files. There is some troubleshooting info further below in case you are experiencing problems.
 
 #### Before moving on
 
@@ -233,11 +233,11 @@ Once you have a home page, delete the following files that are no longer needed:
 
 Delete rubytest.rb, index.html, test.pl and the .zip, .gz or tar.gz pkg, install.sh and sudo-gems.sh, OLD_htaccess, the (now empty) zurfbirb folder and, if you will not be using git for your project, remove .gitignore.
 
-It can be surprisingly easy to accidentally delete files you did not mean to - be very careful not delete index.rb when you are deleting index.html! You can leave the files there if you wish, .htaccess protects them from being accessed but it is better practice to remove them.
+It can be surprisingly easy to accidentally delete files you did not mean to - be very careful not delete index.rb when you are deleting index.html! You can leave the files there if you wish, .htaccess protects them from being accessed (except for index.html) but it is better practice to remove them.
 
 Pagination of File Manager is not perfect in Webmin - you may need to move between all the pages of your file list in the bottom right of file manager window to get to all the files, even if you think the file list should fit on 1 page
 
-If everything is OK and you have the home page, move on to the tutorial for setting up an example site at TODO
+If everything is OK and you have the home page, move on to the tutorial for setting up an example site at https://github.com/verachell/Zurfbirb/wiki/Quickstart-tutorial-%E2%80%90-create-a-website-using-Zurfbirb! 
 
 ### Troubleshooting
 
@@ -251,6 +251,6 @@ If you don't see the home page or you get an error message, do these things:
 
 - be sure all .rb files are executable by other, i.e. you want perms ending in x (index.rb, both files in the config folder, all rb files in the routed folder, and all rb files in core folder) - the install script should do this for you, but if it didn’t work, do it.
 
-- check error log at /var/log/apache2/error.log This will give you clues what is going on.
+- check error log at `/var/log/apache2/error.log` This will give you clues what is going on.
 
-If none of this puts you on the right track, raise an issue on the repo.
+If none of this puts you on the right track, raise an issue on the repository

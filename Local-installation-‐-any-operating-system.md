@@ -88,12 +88,12 @@ Then navigate to `http://localhost/rubytest.rb` and you should see the results i
 Once you can see `http://localhost/rubytest.rb`, move on to the next step.
 
 ## 4. Install Zurfbirb
-Upload the Zurfirb zipped file into your document root (i.e. the same directory as you had rubytest.rb and .htaccess). Rename your .htaccess to OLD_htaccess.
+Get the latest release of Zurfbirb at https://github.com/verachell/Zurfbirb/releases. Put the Zurfirb zipped file into your document root (i.e. the same directory as you had rubytest.rb and .htaccess). Rename your .htaccess to OLD_htaccess.
 
 ### Now carry out these actions
 These actions are things which the install script handles for you on the remote Linux server. But for local use, you need to do these things yourself:
 
-Extract the zipped file, it will contain a directory. Move its contents (i.e. files and directories) up one level so that you wind up with the new .htaccess file from Zurfbirb in your document root. The Zurfbirb subdirectory should be empty at this point since its contents have been moved up 1 level.
+Unzip the zipped file, it will contain a directory. Move its contents (i.e. files and directories) up one level so that you wind up with the new .htaccess file from Zurfbirb in your document root. The Zurfbirb subdirectory should be empty at this point since its contents have been moved up 1 level.
 
 Next ensure all files ending with .rb in the document root and its subdirectories  are readable AND executable by the Apache user. This includes `index.rb` in the document root and the .rb files in the `routed`, `config` and `core` directories.
 

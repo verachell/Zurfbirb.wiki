@@ -670,12 +670,12 @@ document.cookie = 'faves=' + removed;
 }
 
 function colkeepFunction(){
-var caller = [event.target](http://event.target/);
-iden = [caller.id](http://caller.id/);
+var caller = event.target;
+iden = caller.id;
 if (caller.checked == true){
-addFaves([caller.id](http://caller.id/));
+addFaves(caller.id);
 } else {
-removeFaves([caller.id](http://caller.id/));
+removeFaves(caller.id);
 }
 }
 </script>
@@ -895,7 +895,7 @@ end
 curr_sess.update_one_var("viewed", newval)
 else
 # no session exists - create one, also set sess cookie
-curr_sess = [ZBFileSession.new](http://zbfilesession.new/)
+curr_sess = ZBFileSession.new
 newval = @plain_path + delim
 curr_sess.update_one_var("viewed", newval)
 set_cookie_js(find_sess_cookie_name, curr_sess.sess_id)
@@ -913,7 +913,7 @@ return curr_sess.get_one_var("viewed").split(delim)
 end
 end
 # fallback to empty array if sess, cookie or viewed is non-existent
-[Array.new](http://array.new/)
+Array.new
 end
 ```
 OK, now you want every page to call `add_viewed`, so since every page calls `top` anyway, we can put in the `top` function in `component_fns/partials.rb`. Put it just before closing the head tag:

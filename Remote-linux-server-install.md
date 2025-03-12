@@ -168,9 +168,9 @@ It really should "just work" in ruby if the previous step in perl worked. Some t
 Assuming you can see the ruby html displayed in browser when navigating to `your.server.ip.adress/rubytest.rb`, move onto the next step
 
 ## Installing Zurfbirb
-Get the latest release of Zurfbirb from GitHub at https://github.com/verachell/Zurfbirb/releases, click on Source Code (zip) to download the file to your local machine anywhere (in the Downloads folder is fine, you can delete it later). It will be called something like Zurfbirb-1-0-0.zip . Do not unzip it, leave it there.
+Get the latest release of Zurfbirb from GitHub at https://github.com/verachell/Zurfbirb/releases, click on Source Code (zip) to download the file to your local machine anywhere (in the Downloads folder is fine, you can delete it later). It will be called something like Zurfbirb-x-y-z.zip . Do not unzip it, leave it there.
 
-Now, in Webmin, make sure you are logged in as the non-privileged user. In the Webmin File Manager, navigate to the directory with the `rubytest.rb` and `test.pl` files. Click the Upload button in File manager, then select from your local machine the zipped package you got. Once it is uploaded into Webmin, click on it and choose Extract. It will ask about overwriting existing files - choose yes. 
+Now, in Webmin, make sure you are logged in as the non-privileged user. In the Webmin File Manager, navigate to the directory with the `rubytest.rb` and `test.pl` files. Click File -> Upload to Current Directory, then select from your local machine the zipped package you got. Once it is uploaded into Webmin, right-click on it and choose Extract. It will ask about overwriting existing files - choose yes. 
 
 Now it's time to install the gems and dependencies you need for Zurfbirb. For the quickest, easiest install on a remote server, we will do this using the `sudo-gem` script from zurfbirb - BUT this is only suitable if you are not using a ruby version manager. Here is how to know which category you are in:
 

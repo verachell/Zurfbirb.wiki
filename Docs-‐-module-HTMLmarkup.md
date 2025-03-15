@@ -4,7 +4,24 @@ The module HTMLmarkup consists of Ruby methods which generate html. The main wor
 Each html generating method takes an arbitrary amount of arguments, of which an optional string argument must be the first argument, followed by an arbitrary number of optional keyword arguments. The keyword arguments are expressed as html attributes. 
 
 In general, usage involves this format: `tag(optional-string, optional-keyword-args)` - see examples below. You will be fine following this pattern, but for those who want more detail, the actual html tags for which methods exist are:
-`pg` (for the `<p>` tag), `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `strong`, `em`, `span`, `img`, `a`, `blockquote`, `br`, `button`, `b`, TODO
+`pg` (for the `<p>` tag), `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `strong`, `em`, `span`, `img`, `a`, `blockquote`, `br`, `button`, `b`, `article`, `aside`, `body`, `caption`, `code`, `col`, `colgroup`, `div`, `embed`, `fieldset`, `figcaption`, `figure`, `footer`, `form`, `head`, `header`, `hr`, `html`, `input`, `label`, `textarea`, `link`, `main`, `menu`, `meta`, `nav`, `meter`, `ol`, `ul`, `li`, `optgroup`, `option`, `pre`, `s`, `script`, `search`, `section`, `select`, `small`, `style`, `svg`, `table`, `td`, `th`, `tbody`, `tfoot`, `thead`, `tr`, `textarea`, `time`, `title`, `area`, `audio`, `canvas`, `dialog`, `hgroup`, `map`, `mark`, `noscript`, `output`, `progress`, `source`, `sub`, `sup`, `track`, `video`, `wbr`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
 
 
 ### Examples

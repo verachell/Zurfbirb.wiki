@@ -5,7 +5,7 @@ If you have not already done so, ensure that on your system you have these thing
 
 - ruby language (preferably the full or dev version of ruby)
 - sqlite3 
-- these ruby gems: `sanitize`, `sqlite3`, `sequel`, `date`. It's possible you may need to install system dependencies for these - you will need to research this for your operating system. On linux for example, these ruby gems collectively need these Linux packages installed first: build-essential, pkgconf, libsqlite3-dev
+- these ruby gems: `sanitize`, `sqlite3`, `sequel`. It's possible you may need to install system dependencies for these - you will need to research this for your operating system. On linux for example, these ruby gems collectively need these Linux packages installed first: build-essential, pkgconf
 
 To clarify, you need the sqlite3 program for your operating system, as well as the sqlite3 ruby gem - those are 2 separate things.
 

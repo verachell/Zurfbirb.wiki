@@ -202,11 +202,9 @@ If instead you are using a ruby version manager, you won’t want to install the
 sudo apt-get install build-essential
 sudo apt-get install pkgconf
 sudo apt-get install sqlite3
-sudo apt-get install libsqlite3-dev
 gem install sanitize
 gem install sqlite3
 gem install sequel
-gem install date
 ```
 
 What you are doing above is simply installing the 4 gems as the non-privileged user - the previous items are gem dependencies and those dependencies do need to be installed as `sudo`, which is why the code is written the way it is.

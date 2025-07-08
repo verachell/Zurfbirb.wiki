@@ -31,7 +31,7 @@ The following open_tag variants can be used as is with whatever optional keyword
 
 The same as for the generic open_tag and other functions above, keyword arguments are also optional in the pre-defined variants of open_tag. For example, you can simply write `open_div` without any arguments to produce `<div>`
 
-The pre-defined variants of open_tag are: 
+The pre-defined variants of open_tag are: `open_head`, `open_body`, `open_nav`, `open_div`, `open_article`, `open_section`, `open_footer`, `open_ol`, `open_ul`, `open_aside`, `open_table`, `open_textarea_required`
 
 
 

@@ -29,11 +29,13 @@ This returns `<div class="other" id="content>` as a hash in the `:open` key of t
 ## Pre-defined variants of open_tag
 The following open_tag variants can be used as is with whatever optional keyword arguments you would like. For example, since open_div is a pre-defined variant you can write `open_div(:class => "my-article", :id => "main")`, which would produce html of `<div class="my-article" id="main">`
 
-The same as for the generic open_tag and other functions above, keyword arguments are also optional in the pre-defined variants of open_tag. For example, you can simply write `open_div` without any arguments to produce `<div>`
+The same as for the generic open_tag and other functions above, there is no requirement to use keyword arguments in the pre-defined variants of open_tag. For example, you can simply write `open_div` without any arguments to produce `<div>`
 
 The pre-defined variants of open_tag are: `open_head`, `open_body`, `open_nav`, `open_div`, `open_article`, `open_section`, `open_footer`, `open_ol`, `open_ul`, `open_aside`, `open_table`, `open_textarea_required`
 
+## Pre-defined variants of close_tag
+As for open_tag, there are also pre-defined variants of close_tag. These do not take any arguments. So this is distinct from the behavior of `my_tag = open_tag(:class => "other", :id => "content")` automatically giving the closing using `close_tag(my_tag)`. The pre-defined variants are self-explanatory, so `close_footer` will result in `</footer>`. Here is the list of pre-defined close_tag methods that are available for you to use at any moment: `close_head`, 
 
-
+NEXT - CONTINUE THE LIST
 
 

@@ -34,7 +34,9 @@ The same as for the generic open_tag and other functions above, there is no requ
 The pre-defined variants of open_tag are: `open_head`, `open_body`, `open_nav`, `open_div`, `open_article`, `open_section`, `open_footer`, `open_ol`, `open_ul`, `open_aside`, `open_table`, `open_textarea_required`
 
 ## Pre-defined variants of close_tag
-As for open_tag, there are also pre-defined variants of close_tag. These do not take any arguments. So this is distinct from the behavior of `my_tag = open_tag(:class => "other", :id => "content")` automatically giving the closing using `close_tag(my_tag)`. The pre-defined variants are self-explanatory, so `close_footer` will result in `</footer>`. Here is the list of pre-defined close_tag methods that are available for you to use at any moment: `close_head`, 
+As for open_tag, there are also pre-defined variants of close_tag. These do not take any arguments. The pre-defined variants are self-explanatory, so `close_footer` will result in `</footer>`. Here is the list of pre-defined close_tag methods that are available for you to use at any moment: `close_head`, 
+
+This is completely distinct from the behavior of `my_tag = open_tag(:class => "other", :id => "content")` automatically giving the closing using `close_tag(my_tag)`. The `close_tag` method automatically figures out which way you are using it (either 1. closing the tag corresponding to a tag variable, or 2. using a pre-defined variant of close_tag). It does this by detecting what class of variable is being passed to the generic close_tag variable and is not something you need to worry about. Just use it intuitively and it will work.
 
 NEXT - CONTINUE THE LIST
 

@@ -22,11 +22,16 @@ This is a general form of a method for opening a tag - user is not expected to c
 Store AND print an open-only tag for the html element defined by `:tag`. if `:tag` is not specified in arguments, it is assumed to be `div`. This tag is printed and also returned as a variable in the form of a hash whose keys are `:open` and `:close` and whose values are strings. The strings represent the open and close version of the tag. An example of open_tag is shown below, but read on further for pre-defined popular variants of `open_tag`, which is more likely what you need.
 
 ### Example
-`my_tag = open_tag(:class => other, :id => "content")`
+`my_tag = open_tag(:class => "other", :id => "content")`
 
 This returns `<div class="other" id="content>` as a hash in the `:open` key of the variable you declared (e.g. my_tag) and prints out the open tag. It also saves the close version of the same tag `</div>` in a hash in the variable. To later close the tag, all you need to do is `close_tag(my_tag)` and it will print `</div>` (or whatever type of tag you used).
 
 ## Pre-defined variants of open_tag
+The following open_tag variants can be used as is with whatever optional keyword arguments you would like. For example, since open_div is a pre-defined variant you can write `open_div(:class => "my-article", :id => "main")`, which would produce html of `<div class="my-article" id="main">`
+
+The same as for the generic open_tag and other functions above, keyword arguments are also optional in the pre-defined variants of open_tag. For example, you can simply write `open_div` without any arguments to produce `<div>`
+
+The pre-defined variants of open_tag are: 
 
 
 

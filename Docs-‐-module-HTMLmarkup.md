@@ -44,7 +44,7 @@ In practice, there are many html elements which are often nested within a line o
 <p>Why is <strong>this part in bold?</strong> This part is normal again</p>
 ```
 
-It is possible in Zurfbirb to use an arbitrary amount of html tags nested within a particular html tag. This is done via value-only variants of commonly used html element methods. Unlike the standard methods have described above, value-only variants are not printed to standard output during method execution, instead only their value is returned. An example will be shown to make it clearer. These value-only variants are suffixed by `_v`, so for example the value-only variant of `em` is `em_v`. Here is an example of how to use these variants:
+Yes, it is possible in Zurfbirb to do this. You can use an arbitrary amount of html tags nested within a particular html tag. This is done via value-only variants of commonly used html element methods. Unlike the standard methods have described above, value-only variants are not printed to standard output during method execution, instead only their value is returned. An example will be shown to make it clearer. These value-only variants are suffixed by `_v`, so for example the value-only variant of `em` is `em_v`. Here is an example of how to use these variants:
 
 If you wanted to nest a span within a paragraph, like this:
 ```html

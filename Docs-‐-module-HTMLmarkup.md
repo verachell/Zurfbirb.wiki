@@ -59,7 +59,7 @@ The above is just one example - you can nest whatever you like in any place you 
 
 So how does nesting work in the more general sense? If you want element(s) inside of another element (e.g. a span inside a pg), the inner element(s) ruby method names need to be suffixed with `_v`. Therefore, pg for paragraph is handled normally, which means it will be printed (actually via the puts command). But the span needs to be suffixed with `_v` i.e. `span_v` to indicate we want its value only. The value-only version of span is then passed as a string into the `pg` method, this way the span part isn't printed twice. You can see from the example above that the argument background-color white belongs to `span_v` while text-align center belongs to the `pg` method. `_v` versions of commonly used, but not all, html generating methods have been defined in the Zurfbirb core. These are:
 
-`em_v`, `strong_v`, `button_v`, `b_v` (for the deprecated <b></b>), `img_v`, `a_v`, `span_v`, `svg_v`, `button_v`, `small_v`, `embed_v`, `s_v`,   
+`em_v`, `strong_v`, `button_v`, `b_v` (for the deprecated <b></b>), `img_v`, `a_v`, `span_v`, `svg_v`, `button_v`, `small_v`, `embed_v`, `s_v`, `sup_v`, `sub_v`, `time_v`, `th_v`, `td_v`
 
 **Note:** If any `_v` methods you wish to use are missing, either follow the pattern in the Zurfbirb core to add your own ones in your copy of the core, or raise an issue on the repo and I will be more than happy to add those ones in.
 

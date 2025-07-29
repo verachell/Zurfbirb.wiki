@@ -44,7 +44,7 @@ In practice, there are many html elements which are often nested within a line o
 <p>Why is <strong>this part in bold?</strong> This part is normal again</p>
 ```
 
-Yes, it is possible in Zurfbirb to do this. You can use an arbitrary amount of html tags nested within a particular html tag. This is done via value-only variants of commonly used html element methods. Unlike the standard methods have described above, value-only variants are not printed to standard output during method execution, instead only their value is returned. An example will be shown to make it clearer. These value-only variants are suffixed by `_v`, so for example the value-only variant of `em` is `em_v`. Here is an example of how to use these variants:
+Yes, it is possible in Zurfbirb to do this. You can use an arbitrary amount of html tags nested within a particular html tag. This is done via value-only variants of commonly used html element methods. Unlike the standard html-generating methods which have been described above, value-only variants are not printed to standard output during method execution, instead only their string value is returned. An example will be shown to make it clearer. These value-only variants are suffixed by `_v`, so for example the value-only variant of `em` is `em_v`. Here is an example of how to use these variants:
 
 If you wanted to nest a span within a paragraph, like this:
 ```html
@@ -57,7 +57,7 @@ pg(span_v("This text is in white", :style => "background-color:white"), :style =
 ```
 The above is just one example - you can nest whatever you like in any place you like. 
 
-So how does nesting work in the more general sense? If you want element(s) inside of another element (e.g. a span inside a pg), the inner element(s) ruby method names need to be suffixed with `_v`. Therefore, pg for paragraph is handled normally, which means it will be printed (actually via the puts command). But the span needs to be suffixed with `_v` i.e. `span_v` to indicate we want its value only. The value-only version of span is then passed into the `pg` method, this way the span part isn't printed twice. You can see from the example above that the argument background-color white belongs to `span_v` while text-align center belongs to the `pg` method. `_v` versions of commonly used, but not all, html generating methods have been defined in the Zurfbirb core. These are:
+So how does nesting work in the more general sense? If you want element(s) inside of another element (e.g. a span inside a pg), the inner element(s) ruby method names need to be suffixed with `_v`. Therefore, pg for paragraph is handled normally, which means it will be printed (actually via the puts command). But the span needs to be suffixed with `_v` i.e. `span_v` to indicate we want its value only. The value-only version of span is then passed as a string into the `pg` method, this way the span part isn't printed twice. You can see from the example above that the argument background-color white belongs to `span_v` while text-align center belongs to the `pg` method. `_v` versions of commonly used, but not all, html generating methods have been defined in the Zurfbirb core. These are:
 
 CREATE LIST HERE
 

@@ -6,7 +6,7 @@ All methods will be listed here: the user-oriented methods are in the top sectio
 
 `in_file(filename, dirname_from_root: $dir_lookup_arr, use_working_dir: true)`
 
-Given a filename and optional dir name, returns a string containing its contents. 
+Given a filename and optional dir name, returns a string containing its contents. The directories are examined in the order specified in `dirname_from_root`, which defaults to the pre-defined `$dir_lookup_arr`. For typical use case you can leave it to the default setting.
 
 Example usage: `mystring = in_file("sometext.txt")`
 

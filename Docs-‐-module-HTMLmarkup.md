@@ -39,9 +39,36 @@ As for open_tag, there are also pre-defined variants of close_tag. These do not 
 This is completely distinct from the behavior of `my_tag = open_tag(:class => "other", :id => "content")` automatically giving the closing using `close_tag(my_tag)`. The general `close_tag` method automatically figures out which way you are using it (either 1. closing the tag corresponding to a tag variable, or 2. using a pre-defined variant of close_tag). It does this by detecting what class of variable is being passed to the underlying `close_tag` method and is not something you need to worry about. Just use it intuitively and it will work.
 
 ## Nested html elements
-In practice, there are many html elements which are often nested within a line of html. For example, you may wish to have this html where a portion of the paragraph element is enclosed in the <strong> tag:
+In practice, there are many html elements which are often nested within a line of html. For example, you may wish to have this html where a subset of the paragraph element is enclosed within a `<strong>` tag:
 ```html
 <p>Why is <strong>this part in bold?</strong> This part is normal again</p>
 ```
 
-It is possible to use an arbitrary amount of tags nested within a particular tag. This is done via value-only variants of commonly used html element methods.
+It is possible in Zurfbirb to use an arbitrary amount of html tags nested within a particular html tag. This is done via value-only variants of commonly used html element methods. Unlike the standard methods have described above, value-only variants are not printed to standard output during method execution, instead only their value is returned. An example will be shown to make it clearer. These value-only variants are suffixed by `_v`, so for example the value-only variant of `em` is `em_v`. Here is an example of how to use these variants:
+
+If you wanted to nest a span within a paragraph, like this:
+```html
+<p style="text-align:center"><span style="background-color:white">This text is in white</span></p>
+```
+You would do it like this, where any nested html elements are suffixed with `_v`
+
+```ruby
+pg(span_v("This text is in white", :style => "background-color:white"), :style => "text-align:center")
+```
+The above is just one example - you can nest whatever you like in any place you like. 
+
+So how does nesting work in the more general sense? If you want element(s) inside of another element (e.g. a span inside a pg), the inner element(s) ruby method names need to be suffixed with `_v`. Therefore, pg for paragraph is handled normally, which means it will be printed (actually via the puts command). But the span needs to be suffixed with `_v` i.e. `span_v` to indicate we want its value only. The value-only version of span is then passed into the pg method, this way the span part isn't printed twice. You can see from the method calls and arguments that the argument background-color white belongs to `span_v` while text-align center belongs to the `pg method`. `_v` versions of commonly used, but not all, html generating methods have been defined in the Zurfbirb core. These are:
+
+CREATE LIST HERE
+
+If any `_v` methods you wish to use are missing, either follow the pattern in the Zurfbirb core to add your own ones in your copy of the core, or raise an issue on the repo and I will be more than happy to add those ones in.
+
+Elements which most commonly open or close on one line and have other html elements nested within them anyway (e.g. div, head, body, footer, ol, ul), have instead been provided with open and close methods for clarity and ease of use, e.g. open_div, close_div, open_head, close_head. So you shouldn’t need to use `_`v to nest into a div, head, body, footer, etc - single-line html methods have been provided to open and close div, head, body, footer, etc.
+
+A commonsense approach has been taken in defining the html methods in Zurfbirb, where you shouldn't need to use `_v` often. You should mainly only need to use `_v` on `em`, `strong`, `span` - text which is typically nested within other text on the same line.
+
+TO-DO fix bug in issue
+
+list the full 10 close_tag methods
+
+list all the `_v` value-only methods

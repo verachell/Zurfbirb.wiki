@@ -1,4 +1,6 @@
-Note that some methods in core.rb are designed primarily for the user to call, while others are primarily for the Zurfbirb core. All will be listed here, 
+Note that some methods in core.rb are designed primarily for the user to call. Other methods are less likely to be called by users, designed primarily for the Zurfbirb core. 
+
+All methods will be listed here: the user-oriented methods are in the top section and the Zurfbirb-oriented methods in the bottom section. Of course, the user may call any of the methods.
 
 ## in_file
 
@@ -12,6 +14,8 @@ Note that `use_working_dir` refers to the directory from which the ruby process 
 
 
 ***
+## req_all_in_dir
+`req_all_in_dir(dir_from_root)`
 
  require_relative everything in the directory specified in the argument.
  if the dir does not exist or is empty or contains files not ending in .rb, that is OK

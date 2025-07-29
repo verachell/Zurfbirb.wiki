@@ -61,10 +61,11 @@ So how does nesting work in the more general sense? If you want element(s) insid
 
 CREATE LIST HERE
 
-If any `_v` methods you wish to use are missing, either follow the pattern in the Zurfbirb core to add your own ones in your copy of the core, or raise an issue on the repo and I will be more than happy to add those ones in.
+**Note:** If any `_v` methods you wish to use are missing, either follow the pattern in the Zurfbirb core to add your own ones in your copy of the core, or raise an issue on the repo and I will be more than happy to add those ones in.
 
-Elements which most commonly open or close on one line and have other html elements nested within them anyway (e.g. div, head, body, footer, ol, ul), have instead been provided with open and close methods for clarity and ease of use, e.g. open_div, close_div, open_head, close_head. So you shouldn’t need to use `_`v to nest into a div, head, body, footer, etc - single-line html methods have been provided to open and close div, head, body, footer, etc.
+**Things you won't need `_v` variants for:** Elements which most commonly open or close on one line and have other html elements nested within them anyway (e.g. div, head, body, footer, ol, ul), have instead been provided with open and close methods for clarity and ease of use, e.g. open_div, close_div, open_head, close_head. So you shouldn’t need to use `_`v to nest into a div, head, body, footer, etc - single-line html methods have been provided to open and close div, head, body, footer, etc.
 
+#### The take-home message for nested elements
 A commonsense approach has been taken in defining the html methods in Zurfbirb, where you shouldn't need to use `_v` often. You should mainly only need to use `_v` on `em`, `strong`, `span` - text which is typically nested within other text on the same line.
 
 TO-DO fix bug in issue

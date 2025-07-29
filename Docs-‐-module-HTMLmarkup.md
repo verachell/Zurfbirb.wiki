@@ -59,16 +59,16 @@ The above is just one example - you can nest whatever you like in any place you 
 
 So how does nesting work in the more general sense? If you want element(s) inside of another element (e.g. a span inside a pg), the inner element(s) ruby method names need to be suffixed with `_v`. Therefore, pg for paragraph is handled normally, which means it will be printed (actually via the puts command). But the span needs to be suffixed with `_v` i.e. `span_v` to indicate we want its value only. The value-only version of span is then passed as a string into the `pg` method, this way the span part isn't printed twice. You can see from the example above that the argument background-color white belongs to `span_v` while text-align center belongs to the `pg` method. `_v` versions of commonly used, but not all, html generating methods have been defined in the Zurfbirb core. These are:
 
-CREATE LIST HERE
+`em_v`, `strong_v`, `button_v`, `b_v` (for the deprecated <b></b>), `img_v`, `a_v`, `span_v`, `svg_v`, `button_v`, `small_v`, `embed_v`, `s_v`,   
 
 **Note:** If any `_v` methods you wish to use are missing, either follow the pattern in the Zurfbirb core to add your own ones in your copy of the core, or raise an issue on the repo and I will be more than happy to add those ones in.
 
-**Things you won't need `_v` variants for:** Elements which most commonly open or close on one line and have other html elements nested within them anyway (e.g. div, head, body, footer, ol, ul), have instead been provided with open and close methods for clarity and ease of use, e.g. open_div, close_div, open_head, close_head. So you shouldn’t need to use `_`v to nest into a div, head, body, footer, etc - single-line html methods have been provided to open and close div, head, body, footer, etc.
+**Things you won't need `_v` variants for:** Elements which most commonly open or close on one line and have other html elements nested within them anyway (e.g. div, head, body, footer, ol, ul), have instead been provided with open and close methods for clarity and ease of use, e.g. `open_div`, `close_div`, `open_head`, `close_head`, etc. So you should never need to use `_`v to nest into a div, head, body, footer, etc - instead, single-line html methods have been provided to open and close div, head, body, footer, etc.
 
 #### The take-home message for nested elements
-A commonsense approach has been taken in defining the html methods in Zurfbirb, where you shouldn't need to use `_v` often. You should mainly only need to use `_v` on `em`, `strong`, `span` - text which is typically nested within other text on the same line.
+A commonsense approach has been taken in defining the html methods in Zurfbirb, where you shouldn't need to use `_v` often. You should mainly only need to use `_v` on `em`, `strong`, `span` - text which is typically nested within other text on the same line. The full list is given above.
 
-TO-DO fix bug in issue
+TO-DO fix bug in issue, ALSO, span_v is defined twice - did I mean it to define something else the 2nd time???
 
 list the full 10 close_tag methods
 

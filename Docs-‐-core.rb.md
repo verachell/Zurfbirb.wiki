@@ -24,3 +24,6 @@ Note that `use_working_dir` refers to the directory from which the ruby process 
  automatically mean files were loaded - files may have all ended
  with something other than .rb.
  False is returned if directory does not exist or is empty
+
+
+NEXT - finish req_all_in_dir. Then keep going, adding each method in core.rb to either the top or bottom section.

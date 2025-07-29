@@ -71,3 +71,5 @@ A commonsense approach has been taken in defining the html methods in Zurfbirb, 
 TO-DO fix bug in issue, ALSO, span_v is defined twice - did I mean it to define something else the 2nd time???
 
 list the full 10 close_tag methods
+
+This completes the module HTMLmarkup documentation. 

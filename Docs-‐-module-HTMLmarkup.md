@@ -38,6 +38,10 @@ As for open_tag, there are also pre-defined variants of close_tag. These do not 
 
 This is completely distinct from the behavior of `my_tag = open_tag(:class => "other", :id => "content")` automatically giving the closing using `close_tag(my_tag)`. The general `close_tag` method automatically figures out which way you are using it (either 1. closing the tag corresponding to a tag variable, or 2. using a pre-defined variant of close_tag). It does this by detecting what class of variable is being passed to the underlying `close_tag` method and is not something you need to worry about. Just use it intuitively and it will work.
 
-NEXT - CONTINUE THE LIST
+## Nested html elements
+In practice, there are many html elements which are often nested within a line of html. For example, you may wish to have this html where a portion of the paragraph element is enclosed in the <strong> tag:
+```html
+<p>Why is <strong>this part in bold?</strong> This part is normal again</p>
+```
 
-AFTER THAT talk about nested elements
+It is possible to use an arbitrary amount of tags nested within a particular tag. This is done via value-only variants of commonly used html element methods.

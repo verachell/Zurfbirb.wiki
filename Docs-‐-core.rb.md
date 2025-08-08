@@ -44,8 +44,16 @@ A true return value does not automatically mean files were loaded - files may ha
 
 Given a string argument, replaces common URL encoding with the appropriate symbol, e.g. `%21` in str is changed to `!`, and so on. **Note:** carriage return %0D and line feed %0A are replaced with spaces here.
 
+## def get_form_and_query_pars
+`get_form_and_query_pars(query_substr, sub_url_encode = true)`
+
+The user should not call this method and should instead use `get_form_pars` or `get_query_pars` instead.
+
+Given a query substring, breaks it up into form parameters, returning an array of key-value hashes. The + symbol is treated as a space. For example, when `query_substr` is `"thename=john&size=medium?reading=my+fave+book&music=fave+band"` the method will return `[{"thename"=>"john", "size"=>"medium"}, {"reading"=>"my fave book", "music"=>"fave band"}]`
+
+This method is provided as a simpler (but less rigorous) alternative to the Ruby `URI::decode_www_form`
+String encoding here is whatever the default is for your ruby application
 
 
 
-
-NEXT -  keep going, adding each method in core.rb to either the top or bottom section.
+NEXT - finish get_form_and_query_pars , explaining sub_url_encode. Then keep going, adding each method in core.rb to either the top or bottom section.

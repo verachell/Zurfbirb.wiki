@@ -56,4 +56,4 @@ String encoding here is whatever the default is for your ruby application
 
 
 
-NEXT - finish get_form_and_query_pars , explaining sub_url_encode. Then keep going, adding each method in core.rb to either the top or bottom section.
+NEXT - finish get_form_and_query_pars , explaining sub_url_encode and how sanitize works. Then keep going, adding each method in core.rb to either the top or bottom section.

@@ -30,12 +30,19 @@ If an expected key is missing in arguments, that particular substitution is not 
 **Note:** be careful if one of the substitutions is a regexp string (e.g. for client side  form validation) - if you need the backslash to appear in the regexp, make sure you escape the backslash e.g. \\ instead of \
 
 ***
+**NOTE:** The following methods are not expected to be called by the user and are intended for use by the Zurbirb itself. That said, users should feel free to call any of these following methods if they wish to.
+
 ## req_all_in_dir
 `req_all_in_dir(dir_from_root)`
 
 require_relative everything in the directory specified in the argument. If the dir does not exist or is empty or contains files not ending in .rb, that is OK. Files not ending in .rb won't be loaded. Returns true if directory exists and is not empty. False is returned if directory does not exist or is empty.
 
 A true return value does not automatically mean files were loaded - files may have all ended with something other than .rb
+
+## url_decode
+`url_decode(str)` 
+
+Given a string argument, replaces common URL encoding with the appropriate symbol, e.g. `%21` in str is changed to `!`, and so on. **Note:** carriage return %0D and line feed %0A are replaced with spaces here.
 
 
 

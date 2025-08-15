@@ -52,8 +52,10 @@ The user should not call this method and should instead use `get_form_pars` or `
 Given a query substring, breaks it up into form parameters, returning an array of key-value hashes. The + symbol is treated as a space. For example, when `query_substr` is `"thename=john&size=medium?reading=my+fave+book&music=fave+band"` the method will return `[{"thename"=>"john", "size"=>"medium"}, {"reading"=>"my fave book", "music"=>"fave band"}]`
 
 This method is provided as a simpler (but less rigorous) alternative to the Ruby `URI::decode_www_form`
+
 String encoding here is whatever the default is for your ruby application
 
+The parameter `sub_url_encode` if set to its default of `true` means that the values (but not the keys) of any key-value pairs will be URL-decoded AND sanitized using the `sanitize` gem and the SANTIZE_DEFAULT setting specified in `config.rb`. This method purposely won't let you URL-decode without sanitizing.  If `sub_url_encode` is set to false, the value of each of the key-value pairs is returned as-is (i.e. without URL-decoding and sanitizing). **NOTE:** I'm wondering what rationale I had to offer the option to URL-decode the values but not the keys? Was there a potential security reason for not URL-decoding the values? If you would like to comment on this, please raise an issue on the repo.
 
 
 NEXT - finish get_form_and_query_pars , explaining sub_url_encode and how sanitize works. Then keep going, adding each method in core.rb to either the top or bottom section.

@@ -55,7 +55,7 @@ This method is provided as a simpler (but less rigorous) alternative to the Ruby
 
 String encoding here is whatever the default is for your ruby application
 
-The parameter `sub_url_encode` if set to its default of `true` means that the values (but not the keys) of any key-value pairs will be URL-decoded AND sanitized using the `sanitize` gem and the SANTIZE_DEFAULT setting specified in `config.rb`. This method purposely won't let you URL-decode without sanitizing.  If `sub_url_encode` is set to false, the value of each of the key-value pairs is returned as-is (i.e. without URL-decoding and sanitizing). **NOTE:** I'm wondering what rationale I had to offer the option to URL-decode the values but not the keys? Was there a potential security reason for not URL-decoding the values? If you would like to comment on this, please raise an issue on the repo.
+The parameter `sub_url_encode` if set to its default of `true` means that the values (but not the keys) of any key-value pairs will be URL-decoded AND sanitized using the `sanitize` gem and the SANTIZE_DEFAULT setting specified in `config.rb`. This method purposely won't let you URL-decode without sanitizing.  If `sub_url_encode` is set to false, the value of each of the key-value pairs is returned as-is (i.e. without URL-decoding and sanitizing). **Note:** I'm wondering what rationale I had to offer the option to URL-decode the values but never the keys? Was there a potential security reason for not URL-decoding the values? If you would like to comment on this, please raise an issue on the repo.
 
 
 NEXT - finish get_form_and_query_pars , explaining sub_url_encode and how sanitize works. Then keep going, adding each method in core.rb to either the top or bottom section.

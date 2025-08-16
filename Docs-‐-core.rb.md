@@ -29,6 +29,12 @@ If an expected key is missing in arguments, that particular substitution is not 
 
 **Note:** be careful if one of the substitutions is a regexp string (e.g. for client side  form validation) - if you need the backslash to appear in the regexp, make sure you escape the backslash e.g. `\\` instead of `\`
 
+## get_form_pars
+`get_form_pars(query_substr, sanitize = true)`
+Given a query substring of the URL, returns the form parameters in key-value hash pairs. For example when `query_substr = "thename=john&size=medium?reading=my+fave+book&music=fave+band"`, this method will return `{"thename"=>"john", "size"=>"medium"}`
+
+The optional `sanitize` parameter, when set to its default of `true` means that the values (but not the keys) of the returned key-value pairs will be URL-decoded AND sanitized using the `sanitize` gem and the SANITIZE_DEFAULT setting specified in `config.rb`. For security reasons, this method purposely won't let you URL-decode without also sanitizing.  If `sub_url_encode` is set to false, the value of each of the key-value pairs is returned as-is (i.e. without URL-decoding and sanitizing). 
+
 ***
 **NOTE:** The following methods are not expected to be called by the user and are intended for use by the Zurbirb itself. That said, users should feel free to call any of these following methods if they wish to.
 
@@ -55,7 +61,8 @@ This method is provided as a simpler (but less rigorous) alternative to the Ruby
 
 String encoding here is whatever the default is for your ruby application
 
-The parameter `sub_url_encode` if set to its default of `true` means that the values (but not the keys) of the returned key-value pairs will be URL-decoded AND sanitized using the `sanitize` gem and the SANITIZE_DEFAULT setting specified in `config.rb`. For security reasons, this method purposely won't let you URL-decode without also sanitizing.  If `sub_url_encode` is set to false, the value of each of the key-value pairs is returned as-is (i.e. without URL-decoding and sanitizing). **Note:** I'm wondering what rationale I had to offer the option to URL-decode the values but never the keys? Was there a potential security reason for not offering URL-decoding on the keys also? If you would like to add some input on this, please raise an issue on the repo.
+The parameter `sub_url_encode` if set to its default of `true` means that the values (but not the keys) of the returned key-value pairs will be URL-decoded AND sanitized using the `sanitize` gem and the SANITIZE_DEFAULT setting specified in `config.rb`. For security reasons, this method purposely won't let you URL-decode without also sanitizing.  If `sub_url_encode` is set to false, the value of each of the key-value pairs is returned as-is (i.e. without URL-decoding and sanitizing). 
+
 
 
 NEXT - keep going, adding each method in core.rb to either the top or bottom section.
